@@ -101,7 +101,8 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .slip .snm{display:block;font-size:12px;font-weight:bold;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .slip:hover .snm{color:var(--burg);}
 .slip .spr{display:block;font-family:var(--mono);font-size:17px;color:var(--burg);margin-top:7px;}
-.slip .sl-sub{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:10px;padding-top:5px;border-top:1px dashed var(--hair);font-size:9px;color:var(--mut);white-space:nowrap;}
+.slip .sl-sub{margin-top:10px;padding-top:5px;border-top:1px dashed var(--hair);font-size:9px;color:var(--mut);line-height:1.9;}
+.slip .sl-sub span{display:block;white-space:nowrap;}
 .slip .sl-sub .mk{color:var(--burg);}
 .slip .sd1{height:12px;}
 .slip .sd2{height:26px;}
@@ -349,7 +350,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 
         <!-- ④ 陈列区：每排头顶各自一根横线 -->
         <div class="showcap" id="showcap"></div>
-        <div id="hangrows"></div>
+        <div id="hangrows" class="hangrows"></div>
 
         <!-- ⑤ 贷款区：实体柜台（账本[含偿还]→斜靠招贴→右端形象大使岗） -->
         <div id="loandock" class="loandock">
@@ -658,16 +659,12 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     cap.textContent='SHOWING // '+curCat+' · '+(isSpec?'不参与市价对比':'市价口径：业焰城 · 1金=10银=100铜');
     rows.innerHTML='';
     var arr=GOODS[curCat];
-    /* 每排均分：数量不整除时排间差 1 张（5个=3+2），绝不吊单；挂绳长短仍按全局序号错落 */
+    /* 贪心排布：每排 5 张排满，末排放余数，整排居中（5+1/5+3），右侧不留空 */
     var per=window.matchMedia('(max-width:760px)').matches?2:5;
-    var n=arr.length, rowsN=Math.ceil(n/per);
-    var base=Math.floor(n/rowsN), extra=n%rowsN;
-    var idx=0;
-    for(var r=0;r<rowsN;r++){
-      var cnt=base+(r<extra?1:0);
+    for(var r=0;r<arr.length;r+=per){
       var line=document.createElement('div'); line.className='hangline';
-      for(var i=0;i<cnt;i++){
-        var it=arr[idx++];
+      var chunk=arr.slice(r,r+per);
+      chunk.forEach(function(it,idx){
         var w=document.createElement('div'); w.className='slip';
         var sub;
         if(it.mk==='无法定价'){
@@ -675,13 +672,13 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
         }else{
           sub='<span>市价 · 业焰城 '+it.mk+'</span><span class="mk">系统加价 · 具体保密</span>';
         }
-        w.innerHTML='<div class="stem '+(idx%2?'sd2':'sd1')+'"></div>'
+        w.innerHTML='<div class="stem '+((r+idx)%2?'sd2':'sd1')+'"></div>'
           +'<div class="scard"><span class="snm">'+it.n+'</span>'
           +'<span class="spr">'+fmt(it.pr)+'</span>'
           +'<div class="sl-sub">'+sub+'</div></div>';
         w.onclick=function(x){ return function(){ sfx('zheng'); openBuy(x); }; }(it);
         line.appendChild(w);
-      }
+      });
       rows.appendChild(line);
     }
   }
