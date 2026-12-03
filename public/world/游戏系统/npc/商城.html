@@ -77,11 +77,11 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .ratenote b{color:var(--zhu);font-weight:normal;}
 
 /* ── ③ 五栏切换 ── */
-.cats{display:flex;gap:8px;border-bottom:2px dashed var(--hair);padding-bottom:12px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;}
+.cats{display:flex;gap:8px;border-bottom:2px dashed var(--hair);padding:9px 0 12px;margin:0 0 16px -0px;margin-top:-9px;overflow-x:auto;scrollbar-width:none;}
 .cats::-webkit-scrollbar{display:none;}
-.catbtn{flex:none;border:1.5px solid var(--klein);background:transparent;color:var(--ink);
+.catbtn{position:relative;flex:none;border:1.5px solid var(--klein);background:transparent;color:var(--ink);
   font-family:var(--serif);font-size:13px;padding:7px 16px;cursor:pointer;box-shadow:var(--shadowS);transition:transform .18s,box-shadow .18s;}
-.catbtn:hover{border-color:var(--burg);color:var(--burg);transform:translate(-2px,-3px);box-shadow:5px 5px 0 rgba(34,44,110,.18);}
+.catbtn:hover{border-color:var(--burg);color:var(--burg);transform:translate(-2px,-3px);box-shadow:5px 5px 0 rgba(34,44,110,.18);z-index:2;}
 .catbtn:active{transform:translate(1px,2px);box-shadow:1px 2px 0 rgba(34,44,110,.18);}
 .catbtn.on{background:var(--burg);border-color:var(--burg);color:var(--card);font-weight:bold;}
 .catbtn .en{font-family:var(--mono);font-size:8px;letter-spacing:1px;margin-left:6px;opacity:.7;}
@@ -101,10 +101,10 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .slip .sd1{height:12px;}
 .slip .sd2{height:26px;}
 
-/* ── ⑤ 贷款：贴墙三招贴 + 账台条（桌面端由JS钉在frame底部，手机端随页） ── */
-.loandock{border-top:2px solid var(--klein);background:var(--card);flex:none;}
-.wall{display:flex;gap:16px;justify-content:center;align-items:flex-end;padding:16px 16px 10px;margin-right:236px;}
-.poster{flex:none;width:150px;background:var(--card);border:1.5px solid var(--klein);padding:12px 10px 10px;text-align:center;cursor:pointer;transition:.15s;position:relative;}
+/* ── ⑤ 贷款：贴墙三招贴 + 账台条（随页滚动，只存在于商城视图） ── */
+.loandock{border-top:2px solid var(--klein);background:var(--card);margin-top:6px;}
+.wall{display:flex;gap:18px;justify-content:space-evenly;align-items:flex-end;padding:18px 16px 12px;margin-right:200px;}
+.poster{flex:none;width:190px;background:var(--card);border:1.5px solid var(--klein);padding:12px 10px 10px;text-align:center;cursor:pointer;transition:.15s;position:relative;}
 .poster:nth-child(1){transform:rotate(-2deg);}
 .poster:nth-child(2){transform:rotate(1.5deg);border-color:var(--burg);}
 .poster:nth-child(3){transform:rotate(-1deg);}
@@ -112,7 +112,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .poster .pin-dot{position:absolute;top:-5px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--klein);transform:translateX(-50%);}
 .poster:nth-child(2) .pin-dot{background:var(--burg);}
 .poster .ptt{font-size:13px;font-weight:bold;color:var(--burg);letter-spacing:3px;}
-.poster .pbd{font-size:11px;color:var(--ink);line-height:1.8;margin-top:6px;}
+.poster .pbd{font-size:11px;color:var(--ink);line-height:1.9;margin-top:6px;}
 .poster .pgo{background:var(--burg);color:var(--card);font-size:10px;font-weight:bold;padding:4px 0;margin-top:8px;letter-spacing:1px;}
 .poster .pft{font-size:9px;color:var(--mut);margin-top:8px;line-height:1.7;}
 .counter{border-top:2px solid var(--klein);display:flex;align-items:center;gap:10px;padding:8px 14px;}
@@ -155,6 +155,40 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .rc:hover{transform:translateY(-3px);}
 .rc.on{border-color:var(--burg);color:var(--burg);transform:translateY(-8px);}
 
+/* 借款大厅（整页）：借据 + 硬币 + 套餐票券 + 增值服务吊牌墙 */
+.bhead{display:flex;align-items:center;gap:10px;padding:10px 0 12px;border-bottom:2px dashed var(--hair);margin-bottom:16px;}
+.bhead .cscore{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--mut);}
+.bhead .cscore b{color:var(--burg);font-weight:normal;}
+.bgrid{display:flex;gap:22px;align-items:flex-start;}
+.bmain{flex:1.35;min-width:0;}
+.bside{flex:1;min-width:0;}
+.bshead{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--mut);margin:2px 0 10px;}
+.bshead em{font-style:normal;color:var(--burg);}
+/* 套餐票券：撕口虚线 + 打孔 */
+.ticket{display:flex;align-items:center;gap:10px;border:1.5px solid var(--klein);background:var(--card);
+  padding:9px 10px 9px 22px;margin-bottom:10px;cursor:pointer;position:relative;transition:.15s;}
+.ticket::before{content:'';position:absolute;left:-7px;top:50%;width:12px;height:12px;border-radius:50%;
+  background:var(--card);border:1.5px solid var(--klein);transform:translateY(-50%);}
+.ticket::after{content:'';position:absolute;left:9px;top:4px;bottom:4px;border-left:1.5px dashed var(--hair);}
+.ticket:hover{border-color:var(--burg);transform:translateX(-2px);box-shadow:3px 4px 0 rgba(34,44,110,.18);}
+.ticket.on{border-color:var(--burg);}
+.ticket.on .tname{color:var(--burg);}
+.ticket .tname{font-size:14px;font-weight:bold;color:var(--ink);letter-spacing:1px;}
+.ticket .tdesc{font-size:10px;color:var(--mut);margin-left:auto;text-align:right;line-height:1.6;}
+.ticket .tval{font-family:var(--mono);font-size:13px;color:var(--burg);}
+/* 增值服务：吊牌墙 */
+.svc{display:flex;align-items:center;gap:8px;border:1.5px solid var(--klein);background:var(--card);
+  padding:8px 10px;margin-bottom:8px;cursor:pointer;position:relative;transition:.15s;}
+.svc::before{content:'';position:absolute;top:-4px;left:12px;width:6px;height:6px;border-radius:50%;
+  background:var(--klein);}
+.svc::after{content:'';position:absolute;top:-1px;left:14px;width:1.5px;height:5px;background:var(--klein);}
+.svc:hover{border-color:var(--burg);transform:translateY(-2px);box-shadow:3px 3px 0 rgba(34,44,110,.18);}
+.svc .sname{font-size:12px;font-weight:bold;color:var(--ink);flex:none;}
+.svc .sdesc{font-size:10px;color:var(--mut);line-height:1.6;}
+/* 客服条 */
+.helpdesk{border:1.5px dashed var(--hair);padding:8px 12px;font-size:10px;color:var(--mut);line-height:1.7;margin-top:4px;}
+.helpdesk b{color:var(--klein);font-weight:normal;}
+
 /* ── 档案尾线 ── */
 .archline{display:flex;align-items:center;gap:10px;margin-top:4px;
   font-family:var(--mono);font-size:8px;letter-spacing:3px;color:var(--mut);white-space:nowrap;}
@@ -195,11 +229,11 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   100%{transform:translate(var(--fx,300px),var(--fy,300px)) rotate(140deg);opacity:0;}
 }
 
-/* ── ⑥ 看板娘：框内右下角贴墙位（不拖动，点击+侧栏开关；音效走罗修桌宠同款wav） ── */
+/* ── ⑥ 看板娘：框内右下角，站上账台，压住页脚往上探 ── */
 .frame{position:relative;}
 .main{position:relative;}
-.mascot{position:absolute;right:12px;bottom:8px;z-index:8;text-align:right;cursor:pointer;}
-.mascot img{width:220px;display:block;filter:drop-shadow(0 2px 0 rgba(34,44,110,.25));}
+.mascot{position:absolute;right:12px;bottom:44px;z-index:8;text-align:right;cursor:pointer;}
+.mascot img{width:260px;display:block;filter:drop-shadow(0 2px 0 rgba(34,44,110,.25));}
 .mascot .fallback{display:none;width:92px;border:1.5px solid var(--klein);background:var(--card);
   font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--mut);padding:12px 8px;text-align:center;}
 .bub{position:absolute;right:8px;bottom:calc(100% + 10px);max-width:230px;background:var(--card);
@@ -209,7 +243,13 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .bub::after{content:'';position:absolute;right:18px;top:100%;width:10px;height:10px;background:var(--card);
   border-right:1.5px solid var(--klein);border-bottom:1.5px solid var(--klein);transform:rotate(45deg) translate(-5px,-5px);}
 
-/* 宣传纸片文本与按钮 */
+/* 宣传弹窗（小贴纸样式，放大版）：小灰×会躲两次 */
+.promobox{width:min(92%,660px);transform:rotate(-.5deg);position:relative;}
+.promobox .pin{position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--klein);transform:translateX(-50%);}
+.px{position:absolute;right:8px;top:6px;background:none;border:none;color:var(--mut);opacity:.45;
+  font-size:14px;font-family:var(--mono);cursor:pointer;padding:4px 8px;transition:transform .18s,opacity .18s;z-index:2;}
+.px:hover{opacity:.75;}
+.px.armed{opacity:.85;color:var(--burg);font-size:12px;font-family:var(--serif);}
 .ptext{font-size:13px;line-height:2.1;color:var(--ink);margin:12px 0 14px;}
 .ptext .phook{color:var(--burg);font-weight:bold;}
 .pbtnrow{display:flex;gap:10px;}
@@ -297,85 +337,76 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
         <div class="showcap" id="showcap"></div>
         <div id="hangrows"></div>
 
+        <!-- ⑤ 贷款区：贴墙三招贴 + 账台条（随页滚，只在本视图） -->
+        <div id="loandock" class="loandock">
+          <div class="wall" id="wall">
+            <div class="poster" id="pDemo"><span class="pin-dot"></span><div class="ptt">招 聘</div><div class="pbd">虚位以待<br>您的欠款<br><span style="color:var(--mut);font-size:10px;">（欠过 50 金本栏<br>自动更替，敬请期待）</span></div><div class="pgo">点这里！↓</div></div>
+            <div class="poster" id="pAd"><span class="pin-dot"></span><div class="ptt">无息贷款</div><div class="pbd">利率 0%。<br>我们对钱的欲望<br>是结构性的，<br>不是利率性的。<br>额度最高 100 金，<br>再高我们也怕您飘。</div><div class="pgo">借，就完了 ↓</div></div>
+            <div class="poster" id="pFind"><span class="pin-dot"></span><div class="ptt" style="color:var(--klein);">寻物启事</div><div class="pbd">寻找：<br>一位理性的玩家。<br>特征：会在价目表<br>前深呼吸。<br>最后出现于<br>本商城价目区。<br>如有线索，请勿提供。</div><div class="pft">贴了三日，无人揭榜</div></div>
+          </div>
+          <div class="counter">
+            <span class="debtseal ok" id="debtSeal">信</span>
+            <span class="loanstat" id="loanStat"></span>
+            <span style="flex:1"></span>
+            <button class="lbtn" id="repayBtn" style="display:none;">主动偿还</button>
+          </div>
+        </div>
+
         <div class="archline">QIANLVZHOU · SYSTEM SHOP · YOUR COINS, OUR RULES</div>
       </div>
 
-      <!-- 视图二 · 贷款宣传（大纸片钉在墙上） -->
-      <div class="vstage" id="viewLoan">
-        <div class="paperwrap">
-          <div class="paper">
-            <span class="pin"></span>
-            <div class="chiprow">
-              <span class="chip" style="font-size:9px;padding:3px 7px;">CREDIT·01</span>
-              <span style="flex:1"></span>
-              <button class="pxback" id="backBtn">◂ 返回商城</button>
-            </div>
-            <div class="head">金币不够了？</div>
-            <div class="subhead">AD · SYSTEM CREDIT · 0% · 0抵押 · 0审查</div>
-            <div class="ptext">
-              你是否还在为金币不够而勒紧裤腰带？<br>
-              是否在业焰城的当铺门口徘徊到深夜，被掌柜用打量穷人的眼神反复打磨？<br>
-              是否想过，为什么一杯热水要 2 金？——别想，想就是你的错。<br>
-              是否羡慕别人买下整排价条，而你的手在价签上悬停了三秒又默默收回？<br>
-              是否曾在任务奖励发放的清晨热泪盈眶，又在商城价目表的黄昏黯然神伤？<br>
-              是否需要一笔来路清白、去处糊涂的资金，撬动你毫无预算的人生？<br>
-              系统贷款：0 利率，0 抵押，0 审查。我们的风控部门是个摆设——摆设都比您有信用分。<br>
-              借 10 金，感受轻松；借 50 金，感受从容；借 100 金，感受今后每一次播报里语气的变化。<br>
-              <span class="phook">——以上都没有关系。借，就完了。</span>
-            </div>
-            <div class="pbtnrow">
-              <button class="bbtn buy" id="pYes1">我要借！</button>
-              <button class="bbtn buy" id="pYes2">我立刻就借了！</button>
-              <button class="bbtn pback" id="pBack">返回</button>
-            </div>
-            <div class="lnote" style="text-align:center;">假返回点了会抖，还会变「返回（开发中，预计永不上线）」</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 视图三 · 借款（一张借据 + 四枚硬币） -->
+      <!-- 视图二 · 借款大厅（整页） -->
       <div class="vstage" id="viewBorrow">
-        <div class="paperwrap" style="flex-direction:column;align-items:center;">
-          <div class="iou">
-            <div class="ioutt">借 据</div>
-            <div class="iousub">IOU · SYS CREDIT · NO.<span id="iouNo">0001</span></div>
-            <div class="iouline" style="margin-top:12px;">
-              今借到　系统金币　<span class="amt" id="iouAmt">〔请投币〕</span>　整。<br>
-              还款之约：任务奖励发放时全额自动抵扣，实发为剩余。<br>
-              利息：无。信任：有，按次计费。<br>
-              立据人：怀榆　　见证人：系统（兼债主）
+        <div class="bhead">
+          <span class="chip" style="font-size:9px;padding:3px 7px;">CREDIT·02</span>
+          <span style="font-size:14px;font-weight:bold;letter-spacing:2px;">◆ QIANLVZHOU // <em style="font-style:normal;color:var(--burg);">借款大厅</em></span>
+          <span class="cscore">CREDIT SCORE // <b>未知（未知是最高等级）</b></span>
+        </div>
+        <div class="bgrid">
+          <div class="bmain">
+            <div class="bshead">IOU // <em>立据处</em> · 无息 · 上限 100 金</div>
+            <div class="iou" style="width:100%;">
+              <div class="ioutt">借 据</div>
+              <div class="iousub">IOU · SYS CREDIT · NO.<span id="iouNo">0001</span></div>
+              <div class="iouline" style="margin-top:12px;">
+                今借到　系统金币　<span class="amt" id="iouAmt">〔请投币〕</span>　整。<br>
+                还款之约：任务奖励发放时全额自动抵扣，实发为剩余。<br>
+                利息：无。信任：有，按次计费。<br>
+                逾期后果：本页将循环播放您的名字。念给您听。<br>
+                立据人：怀榆　　见证人：系统（兼债主）
+              </div>
+              <div class="iouseal" id="iouSeal">已 立</div>
             </div>
-            <div class="iouseal" id="iouSeal">已 立</div>
+            <div class="cointray" id="cointray" style="width:100%;"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+              <span class="lnote" style="margin:0;">当前欠款 <b id="bDebt" style="color:var(--burg);">0</b> · 可借额度 <b id="bLine" style="color:var(--klein);">100金</b></span>
+              <span class="lnote" style="margin:0;">硬币散装，票券套餐，殊途同归</span>
+            </div>
+            <div class="pbtnrow" style="margin-top:12px;">
+              <button class="bbtn buy" id="iouGo" style="flex:1.4;letter-spacing:2px;">盖印 · 成交</button>
+              <button class="bbtn" id="iouTear">撕掉借据 · 返回商城</button>
+            </div>
           </div>
-          <div class="cointray" id="cointray"></div>
-          <div style="width:min(88%,560px);margin:6px auto 0;display:flex;justify-content:space-between;align-items:center;">
-            <span class="lnote" style="margin:0;">当前欠款 <b id="bDebt" style="color:var(--burg);">0</b> · 可借额度 <b id="bLine" style="color:var(--klein);">100金</b></span>
-            <span class="lnote" style="margin:0;">面额越大，硬币越大只</span>
-          </div>
-          <div class="pbtnrow" style="width:min(88%,560px);margin-top:12px;">
-            <button class="bbtn buy" id="iouGo" style="flex:1.4;letter-spacing:2px;">盖印 · 成交</button>
-            <button class="bbtn" id="iouTear">撕掉借据 · 返回</button>
+          <div class="bside">
+            <div class="bshead">PACKAGE // <em>贷款套餐</em> · 三选一（也可散装投币）</div>
+            <div class="ticket" data-v="1000"><span class="tname">随心贷 · 10金</span><span class="tdesc">适合<br>意思意思</span></div>
+            <div class="ticket" data-v="2000"><span class="tname">从容贷 · 20金</span><span class="tdesc">适合<br>从容地意思</span></div>
+            <div class="ticket" data-v="5000"><span class="tname">体面贷 · 50金</span><span class="tdesc">适合<br>体面地挥霍</span></div>
+            <div class="ticket" data-v="10000"><span class="tname">破产贷 · 100金</span><span class="tdesc">适合<br>一点没意思</span></div>
+            <div class="bshead" style="margin-top:16px;">SERVICE // <em>增值服务</em> · 全部免费（价值不明）</div>
+            <div class="svc" data-k="fangxin"><span class="sname">放心贷</span><span class="sdesc">放心，我们比你还不放心。</span></div>
+            <div class="svc" data-k="jifen"><span class="sname">看广告攒积分</span><span class="sdesc">播报带广告每看满一条 +1 积分。</span></div>
+            <div class="svc" data-k="dazhe"><span class="sname">限时打折</span><span class="sdesc">手续费限时五折。手续费：0。</span></div>
+            <div class="svc" data-k="xinyong"><span class="sname">信用分自查</span><span class="sdesc">查分需先借款，借款需先查分。</span></div>
+            <div class="svc" data-k="yaoqing"><span class="sname">邀请好友</span><span class="sdesc">好友每借一笔，您得 0 金。</span></div>
+            <div class="svc" data-k="qiandao"><span class="sname">每日签到</span><span class="sdesc">连签 7 天，送「连签 7 天」成就。</span></div>
+            <div class="helpdesk">在线客服：<b>正在营业。</b>营业内容：<b>不回复。</b>本客服由「放款窗口前一盆绿萝」兼任。</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ⑤ 贷款区：贴墙三招贴 + 账台条（桌面端由JS钉在frame底部，手机端随页） -->
-    <div id="loandock" class="loandock">
-      <div class="wall" id="wall">
-        <div class="poster" id="pDemo"><span class="pin-dot"></span><div class="ptt">招 聘</div><div class="pbd">虚位以待<br>您的欠款</div><div class="pgo">点这里！↓</div></div>
-        <div class="poster" id="pAd"><span class="pin-dot"></span><div class="ptt">无息贷款</div><div class="pbd">利率 0%。<br>我们对钱的欲望<br>是结构性的，<br>不是利率性的。</div><div class="pgo">借，就完了 ↓</div></div>
-        <div class="poster" id="pFind"><span class="pin-dot"></span><div class="ptt" style="color:var(--klein);">寻物启事</div><div class="pbd">寻找：<br>一位理性的玩家。<br>特征：会在价目表<br>前深呼吸。<br>如有线索，请勿提供。</div><div class="pft">贴了三日，无人揭榜</div></div>
-      </div>
-      <div class="counter">
-        <span class="debtseal ok" id="debtSeal">信</span>
-        <span class="loanstat" id="loanStat"></span>
-        <span style="flex:1"></span>
-        <button class="lbtn" id="repayBtn" style="display:none;">主动偿还</button>
-      </div>
-    </div>
-
-    <!-- ⑥ 看板娘：框内右下角，站在账台右侧 -->
+    <!-- ⑥ 看板娘：框内右下角，站上账台 -->
     <div class="mascot" id="mascot">
       <div class="bub" id="bub"></div>
       <img src="./贴纸.png" alt="看板娘" id="mascotImg">
@@ -403,14 +434,42 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 </div>
 <div class="parcel" id="parcel"></div>
 
+<!-- 贷款宣传弹窗（小贴纸样式放大版）：小灰×会躲两次，第三回认命 -->
+<div class="ovl" id="promoOvl" style="z-index:55">
+  <div class="buybox promobox">
+    <span class="pin"></span>
+    <button class="px" id="pxBtn">×</button>
+    <span class="pxcap" id="pxCap"></span>
+    <div class="bno">AD · SYSTEM CREDIT · 限时免息 · 无抵押 · 无审查</div>
+    <div class="bnm" style="color:var(--burg)">金币不够了？点这里！↓</div>
+    <div class="ptext">
+      你是否还在为金币不够而勒紧裤腰带？<br>
+      是否在业焰城的当铺门口徘徊到深夜，被掌柜用打量穷人的眼神反复打磨？<br>
+      是否想过，为什么一杯热水要 2 金？——别想，想就是你的错。<br>
+      是否羡慕别人买下整排价条，而你的手在价签上悬停了三秒又默默收回？<br>
+      是否曾在任务奖励发放的清晨热泪盈眶，又在商城价目表的黄昏黯然神伤？<br>
+      是否需要一笔来路清白、去处糊涂的资金，撬动你毫无预算的人生？<br>
+      系统贷款：0 利率，0 抵押，0 审查。我们的风控部门是个摆设——摆设都比您有信用分。<br>
+      借 10 金，感受轻松；借 50 金，感受从容；借 100 金，感受今后每一次播报里语气的变化。<br>
+      <span class="phook">——以上都没有关系。借，就完了。</span>
+    </div>
+    <div class="pbtnrow">
+      <button class="bbtn buy" id="pYes1">我要借！</button>
+      <button class="bbtn buy" id="pYes2">我立刻就借了！</button>
+      <button class="bbtn pback" id="pBack">返回</button>
+    </div>
+    <div class="lnote" style="text-align:center;">假返回点了会抖，还会变「返回（开发中，预计永不上线）」</div>
+  </div>
+</div>
+
 <!-- 二重确认：哭哭颜文字，点了才真返回商城 -->
 <div class="ovl" id="confirmOvl" style="z-index:56">
   <div class="buybox confirmbox">
     <div class="kaomoji">(๑´•̥̥̥ ᴗ •̥̥̥` ๑)</div>
-    <div class="bdesc" style="border:none;padding:0;text-align:center">确定要返回吗？广告还可以再看一会儿的……看板娘排这一页词也不容易。</div>
+    <div class="bdesc" style="border:none;padding:0;text-align:center">确定要退出吗？广告还可以再看一会儿的……看板娘排这一页词也不容易。</div>
     <div class="bbtnrow" style="margin-top:12px">
       <button class="bbtn" id="cStay">再看一会儿</button>
-      <button class="bbtn buy" id="cExit">确定返回</button>
+      <button class="bbtn buy" id="cExit">确定退出</button>
     </div>
   </div>
 </div>
@@ -602,11 +661,11 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
       rows.appendChild(line);
     }
   }
-  /* 断点跨越时重排 */
+  /* 断点跨越时重排价条分排 */
   var lastPer=null;
   setInterval(function(){
     var per=window.matchMedia('(max-width:760px)').matches?2:5;
-    if(per!==lastPer){ lastPer=per; renderHang(); placeDock(); }
+    if(per!==lastPer){ lastPer=per; renderHang(); }
   },300);
 
   /* ── 购买弹窗 ── */
@@ -654,9 +713,9 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     p.classList.remove('fly'); void p.offsetWidth; p.classList.add('fly');
   }
 
-  /* ═══ ⑤ 贷款：三视图切换（黎昭式 pageTurn）+ 贴墙招贴 + 借据投币 ═══ */
+  /* ═══ ⑤ 贷款：宣传弹窗（×躲两次）+ 借款大厅整页视图（pageTurn） ═══ */
   var curView='shop';
-  var VMAP={shop:'viewShop',loan:'viewLoan',borrow:'viewBorrow'};
+  var VMAP={shop:'viewShop',borrow:'viewBorrow'};
   function pageTurn(outEl,inEl){
     try{
       var box=document.getElementById('vmain');
@@ -693,7 +752,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     sfx('shua');
     pageTurn(document.getElementById(VMAP[curView]),document.getElementById(VMAP[name]));
     curView=name;
-    if(name==='loan')resetBack();
+    applyMascotVis();
     if(name==='borrow')fillIou();
   }
   /* 账台条 + 招贴联动 */
@@ -706,14 +765,14 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
       stat.innerHTML='当前欠款：<b>'+fmt(S.debt)+'</b> · 可借额度 <b>'+fmt(Math.max(0,LOAN_CAP-S.debt))+'</b> · 任务奖励发放时全额自动抵扣';
       if(S.debt>=5000){
         demo.innerHTML='<span class="pin-dot"></span><div class="ptt">以工抵债 · 招工启事</div>'
-          +'<div class="pbd" style="text-align:left;">本系统现招收债工：<br>· 给播报带写稿<br>· 给价条挂牌<br>· 喂养看板娘<br>薪资：抵扣欠款，无薪。<br>本岗位没有下班。</div>'
+          +'<div class="pbd" style="text-align:left;">本系统现招收债工：<br>· 给播报带写稿<br>· 给价条挂牌<br>· 喂养看板娘<br>薪资：抵扣欠款，无薪。<br>本岗位没有下班。<br>优秀员工奖励：<br>口头表扬一次。</div>'
           +'<div class="pgo">应聘（点这里）↓</div>';
       }
     }else{
       seal.textContent='信'; seal.classList.add('ok');
       repay.style.display='none';
       stat.innerHTML='当前欠款：无 · 可借额度 <b>'+fmt(LOAN_CAP)+'</b>';
-      demo.innerHTML='<span class="pin-dot"></span><div class="ptt">招 聘</div><div class="pbd">虚位以待<br>您的欠款</div><div class="pgo">点这里！↓</div>';
+      demo.innerHTML='<span class="pin-dot"></span><div class="ptt">招 聘</div><div class="pbd">虚位以待<br>您的欠款<br><span style="color:var(--mut);font-size:10px;">（欠过 50 金本栏<br>自动更替，敬请期待）</span></div><div class="pgo">点这里！↓</div>';
     }
     document.getElementById('bDebt').textContent=fmt(S.debt);
     document.getElementById('bLine').textContent=fmt(Math.max(0,LOAN_CAP-S.debt));
@@ -727,49 +786,57 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     renderCoins(true); renderLoan();
     if(S.debt<=0) say('欠款结清。红章已换成灰章，这份体面是您自己挣的。');
   };
-  /* 招贴 → 视图 */
-  document.getElementById('pDemo').onclick=function(){ showView('loan'); };
-  document.getElementById('pAd').onclick=function(){ showView('loan'); };
+  /* 招贴 → 宣传弹窗 */
+  document.getElementById('pDemo').onclick=function(){ openPromo(); };
+  document.getElementById('pAd').onclick=function(){ openPromo(); };
   document.getElementById('pFind').onclick=function(){ sfx('zheng'); say('「理性玩家」贴了三日无人揭榜。线索请勿提供。'); };
-  /* 视图二：假返回 */
-  document.getElementById('pYes1').onclick=function(){ sfx('pa'); showView('borrow'); };
-  document.getElementById('pYes2').onclick=function(){ sfx('pa'); showView('borrow'); };
+  /* 宣传弹窗（小贴纸放大版） */
+  function openPromo(){
+    resetPx();
+    document.getElementById('promoOvl').classList.add('on');
+    sfx('pa');
+  }
+  function closePromo(){ document.getElementById('promoOvl').classList.remove('on'); }
+  document.getElementById('pYes1').onclick=function(){ sfx('pa'); closePromo(); showView('borrow'); };
+  document.getElementById('pYes2').onclick=function(){ sfx('pa'); closePromo(); showView('borrow'); };
   document.getElementById('pBack').onclick=function(){
     var b=this; sfx('da');
     b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
     b.textContent='返回（开发中，预计永不上线）';
   };
-  /* 视图二：返回商城——躲两次，第三回认命，点击进二重确认 */
-  var backDodges=0;
-  var BK_MOVES=[{x:'-40px',y:'10px'},{x:'-22px',y:'18px'}];
-  function resetBack(){
-    backDodges=0;
-    var b=document.getElementById('backBtn');
-    b.style.transform=''; b.classList.remove('armed'); b.textContent='◂ 返回商城';
+  /* 小灰×：躲两次，第三回认命；点击进二重确认 */
+  var pxDodges=0;
+  var PX_MOVES=[{x:'-46px',y:'14px'},{x:'-28px',y:'26px'}];
+  function resetPx(){
+    pxDodges=0;
+    var px=document.getElementById('pxBtn');
+    px.style.transform=''; px.classList.remove('armed'); px.textContent='×';
+    document.getElementById('pxCap').textContent='';
   }
-  function backTouch(){
-    var b=document.getElementById('backBtn');
-    if(backDodges<2){
-      var m=BK_MOVES[backDodges]; backDodges++;
-      b.style.transform='translate('+m.x+','+m.y+')';
-      setTimeout(function(){ b.style.transform=''; },480);
-    }else if(!b.classList.contains('armed')){
-      b.classList.add('armed'); b.textContent='真的要点这个吗';
+  function pxTouch(){
+    var px=document.getElementById('pxBtn');
+    if(pxDodges<2){
+      var m=PX_MOVES[pxDodges]; pxDodges++;
+      px.style.transform='translate('+m.x+','+m.y+')';
+      setTimeout(function(){ px.style.transform=''; },480);
+    }else if(!px.classList.contains('armed')){
+      px.classList.add('armed'); px.textContent='真的要点这个吗';
+      document.getElementById('pxCap').textContent='';
     }
   }
-  document.getElementById('backBtn').addEventListener('mouseenter',backTouch);
-  document.getElementById('backBtn').onclick=function(){
-    var b=document.getElementById('backBtn');
-    if(b.classList.contains('armed')){ sfx('da'); document.getElementById('confirmOvl').classList.add('on'); }
-    else backTouch();
+  document.getElementById('pxBtn').addEventListener('mouseenter',pxTouch);
+  document.getElementById('pxBtn').onclick=function(){
+    var px=document.getElementById('pxBtn');
+    if(px.classList.contains('armed')){ sfx('da'); document.getElementById('confirmOvl').classList.add('on'); }
+    else pxTouch();
   };
   document.getElementById('cExit').onclick=function(){
     sfx('pa');
     document.getElementById('confirmOvl').classList.remove('on');
-    showView('shop');
+    closePromo();
   };
   document.getElementById('cStay').onclick=function(){ sfx('pa'); document.getElementById('confirmOvl').classList.remove('on'); };
-  /* 视图三：借据投币 */
+  /* 借款大厅：借据投币 */
   var COINS=[
     {v:1000, d:44, cap:'10金',  cn:'拾金'},
     {v:2000, d:52, cap:'20金',  cn:'贰拾金'},
@@ -791,17 +858,39 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
       b.style.lineHeight=(c.d-5)+'px';
       b.textContent=room>0?c.cap:'满';
       b.title=room>0?'借入 '+c.cap:'额度已用尽';
-      b.onclick=function(){
-        if(room<=0){ sfx('da'); say('额度用尽了。信任这种东西，充值不了。'); return; }
-        picked=c.v;
-        sfx('zheng');
-        Array.prototype.forEach.call(tray.children,function(x){ x.classList.remove('on'); });
-        b.classList.add('on');
-        document.getElementById('iouAmt').textContent=c.cn;
-      };
+      b.onclick=function(){ pickLoan(c.v,c.cn,room,b); };
       tray.appendChild(b);
     });
+    Array.prototype.forEach.call(document.querySelectorAll('.ticket'),function(t){ t.classList.remove('on'); });
   }
+  function pickLoan(v,cn,room,el){
+    if(room<=0){ sfx('da'); say('额度用尽了。信任这种东西，充值不了。'); return; }
+    picked=v;
+    sfx('zheng');
+    Array.prototype.forEach.call(document.querySelectorAll('.rc,.ticket'),function(x){ x.classList.remove('on'); });
+    if(el)el.classList.add('on');
+    document.getElementById('iouAmt').textContent=cn;
+  }
+  /* 套餐票券：撕一联，直接填借据 */
+  Array.prototype.forEach.call(document.querySelectorAll('.ticket'),function(t){
+    t.onclick=function(){
+      var v=parseInt(t.getAttribute('data-v'),10);
+      var c=COINS.filter(function(x){return x.v===v;})[0]||{v:v,cn:fmt(v)};
+      pickLoan(v,c.cn,Math.min(v,LOAN_CAP-S.debt),t);
+    };
+  });
+  /* 增值服务：吊牌吐槽 */
+  var SVC_LINES={
+    fangxin:'放心贷已开通。放心的是我们，贷的是您。',
+    jifen:'积分 +1。当前积分可兑换：暂无。谢谢观看。',
+    dazhe:'手续费五折进行中：0 × 0.5 = 0。手慢无。',
+    xinyong:'您的信用分：未知。要查详情，请先借款。要借款，请先查详情。',
+    yaoqing:'邀请链接已生成。奖励：0 金。已发送给：谁？',
+    qiandao:'签到成功。连签 7 天，赠送「连签 7 天」的成就一枚。成就展示位置：本页。'
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('.svc'),function(s){
+    s.onclick=function(){ sfx('da'); say(SVC_LINES[s.getAttribute('data-k')]||''); };
+  });
   document.getElementById('iouGo').onclick=function(){
     if(!picked){ sfx('da'); say('先投币。借据上不能写「意思意思」。'); return; }
     S.debt+=picked; S.bal+=picked;
@@ -814,17 +903,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
       say('放款完成。钱来得快，去得也快——尤其在这页。');
     },900);
   };
-  document.getElementById('iouTear').onclick=function(){ sfx('pa'); showView('loan'); };
-  /* 贷款区钉位：桌面钉在 frame 底部，手机端留在商城视图末尾 */
-  var dockEl=document.getElementById('loandock');
-  var frameEl=document.querySelector('.frame');
-  function placeDock(){
-    if(window.matchMedia('(max-width:760px)').matches){
-      if(dockEl.parentNode.id!=='viewShop')document.getElementById('viewShop').appendChild(dockEl);
-    }else{
-      if(dockEl.parentNode!==frameEl)frameEl.appendChild(dockEl);
-    }
-  }
+  document.getElementById('iouTear').onclick=function(){ sfx('pa'); showView('shop'); };
 
   /* ── ⑥ 看板娘：静态台词池，按状态分桶 ── */
   var LINES={
@@ -916,18 +995,19 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     if (petFallback) { try { petFallback.currentTime = 0; } catch (e) {} var p = petFallback.play(); if (p && p.catch) p.catch(function(){}); }
   }
   document.getElementById('mascot').onclick=function(){ petPlay(); mascotSay('tap'); };
-  /* 看板娘开关（侧栏，状态记忆） */
-  var K_PET='qlz_mall_mascot';
+  /* 看板娘开关（侧栏，状态记忆；借款大厅里下班） */
+  var K_PET='qlz_mall_mascot', petOn=true;
+  function applyMascotVis(){
+    document.getElementById('mascot').style.display=(petOn&&curView!=='borrow')?'':'none';
+  }
   function syncPet(){
-    var on=true;
-    try{ on=localStorage.getItem(K_PET)!=='0'; }catch(e){}
-    document.getElementById('mascot').style.display=on?'':'none';
-    document.getElementById('mascotArr').textContent=on?'隐藏':'显示';
-    return on;
+    try{ petOn=localStorage.getItem(K_PET)!=='0'; }catch(e){}
+    applyMascotVis();
+    document.getElementById('mascotArr').textContent=petOn?'隐藏':'显示';
   }
   document.getElementById('miMascot').onclick=function(){
-    var on=syncPet();
-    try{ localStorage.setItem(K_PET,on?'0':'1'); }catch(e){}
+    petOn=!petOn;
+    try{ localStorage.setItem(K_PET,petOn?'1':'0'); }catch(e){}
     syncPet(); petPlay(); sfx('pa');
   };
   /* 贴纸缺失时的兜底牌子（含"图已加载失败后才挂监听"的场景） */
@@ -981,7 +1061,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   };
 
   /* ── 启动 ── */
-  load(); applyTheme(); buildTips(); renderCoins(); buildCats(); renderHang(); renderLoan(); renderMenuStats(); syncPet(); placeDock(); lastPer=window.matchMedia('(max-width:760px)').matches?2:5;
+  load(); applyTheme(); buildTips(); renderCoins(); buildCats(); renderHang(); renderLoan(); renderMenuStats(); syncPet(); lastPer=window.matchMedia('(max-width:760px)').matches?2:5;
 })();
 </script>
 </body>
