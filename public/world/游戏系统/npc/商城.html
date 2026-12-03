@@ -101,9 +101,9 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .slip .snm{display:block;font-size:12px;font-weight:bold;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .slip:hover .snm{color:var(--burg);}
 .slip .spr{display:block;font-family:var(--mono);font-size:17px;color:var(--burg);margin-top:7px;}
-.slip .sl-sub{margin-top:10px;padding-top:5px;border-top:1px dashed var(--hair);font-size:9px;color:var(--mut);line-height:1.9;}
+.slip .sl-sub{margin-top:8px;padding-top:5px;border-top:1px dashed var(--hair);font-size:9px;color:var(--mut);line-height:1.7;}
 .slip .sl-sub span{display:block;white-space:nowrap;}
-.slip .sl-sub .mk{color:var(--burg);}
+.slip .sl-sub .mk{color:var(--burg);font-weight:normal;}
 .slip .sd1{height:12px;}
 .slip .sd2{height:26px;}
 
@@ -659,8 +659,8 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     cap.textContent='SHOWING // '+curCat+' · '+(isSpec?'不参与市价对比':'市价口径：业焰城 · 1金=10银=100铜');
     rows.innerHTML='';
     var arr=GOODS[curCat];
-    /* 贪心排布：每排 5 张排满，末排放余数，整排居中（5+1/5+3），右侧不留空 */
-    var per=window.matchMedia('(max-width:760px)').matches?2:5;
+    /* 每排张数按货架实际宽度算（165卡+12间距），贪心排满、末排放余数整排居中 */
+    var per=window.matchMedia('(max-width:760px)').matches?2:Math.max(3,Math.floor((rows.clientWidth+12)/177));
     for(var r=0;r<arr.length;r+=per){
       var line=document.createElement('div'); line.className='hangline';
       var chunk=arr.slice(r,r+per);
@@ -668,9 +668,9 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
         var w=document.createElement('div'); w.className='slip';
         var sub;
         if(it.mk==='无法定价'){
-          sub='<span>市价 · 无法定价</span><span style="color:var(--mut);">系统定价 · 请勿猜测</span>';
+          sub='<span>系统定价 · 请勿猜测</span>';
         }else{
-          sub='<span>市价 · 业焰城 '+it.mk+'</span><span class="mk">系统加价 · 具体保密</span>';
+          sub='<span>市价 · '+it.mk+' · <b class="mk">加价保密</b></span>';
         }
         w.innerHTML='<div class="stem '+((r+idx)%2?'sd2':'sd1')+'"></div>'
           +'<div class="scard"><span class="snm">'+it.n+'</span>'
@@ -682,10 +682,14 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
       rows.appendChild(line);
     }
   }
-  /* 断点跨越时重排价条分排 */
+  /* 断点/窗口变化时重排价条分排 */
   var lastPer=null;
+  function shelfPer(){
+    if(window.matchMedia('(max-width:760px)').matches) return 2;
+    return Math.max(3,Math.floor((document.getElementById('hangrows').clientWidth+12)/177));
+  }
   setInterval(function(){
-    var per=window.matchMedia('(max-width:760px)').matches?2:5;
+    var per=shelfPer();
     if(per!==lastPer){ lastPer=per; renderHang(); }
   },300);
 
@@ -1099,7 +1103,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   };
 
   /* ── 启动 ── */
-  load(); applyTheme(); buildTips(); renderCoins(); buildCats(); renderHang(); renderLoan(); renderMenuStats(); syncPet(); lastPer=window.matchMedia('(max-width:760px)').matches?2:5;
+  load(); applyTheme(); buildTips(); renderCoins(); buildCats(); renderHang(); renderLoan(); renderMenuStats(); syncPet(); lastPer=shelfPer();
 })();
 </script>
 </body>
