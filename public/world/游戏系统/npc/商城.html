@@ -96,13 +96,11 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .hangline{border-top:2px solid var(--klein);display:flex;flex-wrap:wrap;gap:12px;padding-top:0;margin-bottom:14px;}
 .slip{flex:0 0 210px;min-width:0;text-align:center;cursor:pointer;}
 .slip .stem{width:1.5px;background:var(--klein);margin:0 auto;}
-.slip .scard{background:var(--card);border:1px solid var(--klein);padding:7px 8px 6px;transition:.15s;box-shadow:var(--shadowS);}
+.slip .scard{background:var(--card);border:1px solid var(--klein);padding:8px 9px 8px;transition:.15s;box-shadow:var(--shadowS);}
 .slip:hover .scard{border-color:var(--burg);transform:translateY(3px);box-shadow:0 5px 0 -1px rgba(34,44,110,.25);}
-.slip .snm{font-size:14px;font-weight:bold;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.slip:hover .snm{color:var(--burg);}
-.slip .spr{font-family:var(--mono);font-size:15px;color:var(--burg);margin-top:3px;}
-.slip .smkt{font-size:11px;color:var(--mut);border-top:1px dashed var(--hair);margin-top:7px;padding-top:5px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.slip .sl-top{display:flex;justify-content:space-between;align-items:baseline;}
+.slip .sl-sub{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;padding-top:6px;border-top:1px dashed var(--hair);font-size:10px;color:var(--mut);}
+.slip .sl-sub .mk{color:var(--burg);}
 .slip .sd1{height:12px;}
 .slip .sd2{height:26px;}
 
@@ -119,6 +117,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .poster:nth-of-type(3){transform:rotate(-1deg);}
 .poster:hover{box-shadow:5px 5px 0 rgba(34,44,110,.22);transform:rotate(0) translateY(-2px);}
 .poster .ptt{font-size:12px;font-weight:bold;color:var(--burg);letter-spacing:2px;}
+.poster .pin-dot{position:absolute;top:-5px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--klein);transform:translateX(-50%);}
 .poster .pbd{font-size:10px;color:var(--ink);line-height:1.8;margin-top:4px;}
 .poster .pgo{background:var(--burg);color:var(--card);font-size:10px;font-weight:bold;padding:3px 0;margin-top:6px;letter-spacing:1px;}
 .deskroom{flex:none;width:250px;align-self:stretch;border-left:1.5px dashed var(--hair);display:flex;align-items:flex-end;justify-content:center;font-size:9px;color:var(--mut);font-family:var(--mono);letter-spacing:2px;padding-bottom:4px;}
@@ -236,15 +235,21 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .frame{position:relative;}
 .main{position:relative;}
 .mascot{position:absolute;right:16px;bottom:24px;z-index:8;text-align:right;cursor:pointer;}
-.mascot img{width:300px;display:block;filter:drop-shadow(0 2px 0 rgba(34,44,110,.25));}
+.mascot img{width:300px;display:block;filter:drop-shadow(0 2px 0 rgba(34,44,110,.25));transform-origin:50% 90%;}
+.mascot img.pet-squash{animation:petSquash .32s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes petSquash{
+  0%{transform:scale(1,1) translateY(0);}
+  30%{transform:scale(.97,.92) translateY(4px);}
+  100%{transform:scale(1,1) translateY(0);}
+}
 .mascot .fallback{display:none;width:92px;border:1.5px solid var(--klein);background:var(--card);
   font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--mut);padding:12px 8px;text-align:center;}
 .bub{position:absolute;right:8px;bottom:calc(100% + 10px);max-width:230px;background:var(--card);
-  border:1.5px solid var(--klein);padding:10px 12px;font-size:12px;line-height:1.8;color:var(--ink);
+  border:1.5px solid var(--burg);box-shadow:3px 4px 0 rgba(85,15,16,.18);padding:10px 12px;font-size:12px;line-height:1.8;color:var(--ink);
   opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;text-align:left;}
 .bub.on{opacity:1;transform:none;}
 .bub::after{content:'';position:absolute;right:18px;top:100%;width:10px;height:10px;background:var(--card);
-  border-right:1.5px solid var(--klein);border-bottom:1.5px solid var(--klein);transform:rotate(45deg) translate(-5px,-5px);}
+  border-right:1.5px solid var(--burg);border-bottom:1.5px solid var(--burg);transform:rotate(45deg) translate(-5px,-5px);}
 
 /* 宣传弹窗（小贴纸样式，放大版）：小灰×会躲两次 */
 .promobox{width:min(92%,660px);transform:rotate(-.5deg);position:relative;}
@@ -300,8 +305,8 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   .hangline{gap:8px;margin-bottom:14px;}
   .hangline:last-child{margin-bottom:14px;}
   .slip{flex:0 0 calc(50% - 4px);}
-  .slip .snm{font-size:13px;}
-  .slip .smkt{font-size:11px;}
+  .slip .sl-top .snm{font-size:13px;}
+  .slip .sl-sub{font-size:10px;}
   .hangrows{margin-right:0;}
   .deskface{overflow-x:auto;padding:10px 10px 8px;scrollbar-width:none;}
   .deskface::-webkit-scrollbar{display:none;}
@@ -352,9 +357,9 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
               <div style="margin-top:4px;">欠款 <b id="bookDebt">0</b><br>额度 <span id="bookLine" style="color:var(--klein);">100金</span></div>
               <button class="lbtn" id="repayBtn">主动偿还</button>
             </div>
-            <div class="poster" id="pDemo"><div class="ptt">招 聘</div><div class="pbd">虚位以待<br>您的欠款</div><div class="pgo">点这里！↓</div></div>
-            <div class="poster" id="pAd"><div class="ptt">无息贷款</div><div class="pbd">利率 0%。<br>欲望不限量，<br>额度 100 金。</div><div class="pgo">借，就完了 ↓</div></div>
-            <div class="poster" id="pFind"><div class="ptt" style="color:var(--klein);">寻物启事</div><div class="pbd">寻找：一位理性的玩家。<br>如有线索，请勿提供。</div></div>
+            <div class="poster" id="pDemo"><span class="pin-dot"></span><div class="ptt">招 聘</div><div class="pbd">虚位以待<br>您的欠款</div><div class="pgo">点这里！↓</div></div>
+            <div class="poster" id="pAd"><span class="pin-dot"></span><div class="ptt">无息贷款</div><div class="pbd">利率 0%。<br>欲望不限量，<br>额度 100 金。</div><div class="pgo">借，就完了 ↓</div></div>
+            <div class="poster" id="pFind"><span class="pin-dot"></span><div class="ptt" style="color:var(--klein);">寻物启事</div><div class="pbd">寻找：一位理性的玩家。<br>如有线索，请勿提供。</div></div>
             <span class="deskroom">形象大使 · 岗位预留</span>
           </div>
           <div class="deskbody">QIANLVZHOU CREDIT · 柜内无人 · 敲三下视为催款</div>
@@ -651,21 +656,31 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     cap.textContent='SHOWING // '+curCat+' · '+(isSpec?'不参与市价对比':'市价口径：业焰城 · 1金=10银=100铜');
     rows.innerHTML='';
     var arr=GOODS[curCat];
-    /* 分排渲染：每排头顶各自一根横线，第二排不再吊虚空 */
+    /* 每排均分：7 个挂 4+3，末排绝不吊单；挂绳长短仍按全局序号错落 */
     var per=window.matchMedia('(max-width:760px)').matches?2:4;
-    for(var r=0;r<arr.length;r+=per){
+    var n=arr.length, rowsN=Math.ceil(n/per);
+    var base=Math.floor(n/rowsN), extra=n%rowsN;
+    var idx=0;
+    for(var r=0;r<rowsN;r++){
+      var cnt=base+(r<extra?1:0);
       var line=document.createElement('div'); line.className='hangline';
-      var chunk=arr.slice(r,r+per);
-      chunk.forEach(function(it,i){
-        var idx=r+i;
+      for(var i=0;i<cnt;i++){
+        var it=arr[idx++];
         var w=document.createElement('div'); w.className='slip';
+        var sub;
+        if(isSpec){
+          sub='<span>市价 · 无法定价</span><span style="color:var(--mut);">系统定价 · 请勿猜测</span>';
+        }else{
+          var mkPct=Math.round((it.pr/it.mk-1)*100);
+          sub='<span>市价 · 业焰城 '+fmt(it.mk)+'</span><span class="mk">系统加价 +'+mkPct+'%</span>';
+        }
         w.innerHTML='<div class="stem '+(idx%2?'sd2':'sd1')+'"></div>'
-          +'<div class="scard"><div class="snm">'+it.n+'</div>'
-          +'<div class="spr">'+fmt(it.pr)+'</div>'
-          +'<div class="smkt">'+(isSpec?'市价：无法定价':'业焰城 · '+it.mk)+'</div></div>';
-        w.onclick=function(){ sfx('zheng'); openBuy(it); };
+          +'<div class="scard"><div class="sl-top"><span class="snm">'+it.n+'</span>'
+          +'<span class="spr">'+fmt(it.pr)+'</span></div>'
+          +'<div class="sl-sub">'+sub+'</div></div>';
+        w.onclick=function(x){ return function(){ sfx('zheng'); openBuy(x); }; }(it);
         line.appendChild(w);
-      });
+      }
       rows.appendChild(line);
     }
   }
@@ -772,14 +787,14 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
       repay.classList.add('show');
       document.getElementById('bookDebt').textContent=fmt(S.debt);
       if(S.debt>=5000){
-        demo.innerHTML='<div class="ptt">以工抵债 · 招工启事</div>'
+        demo.innerHTML='<span class="pin-dot"></span><div class="ptt">以工抵债 · 招工启事</div>'
           +'<div class="pbd" style="text-align:left;">现招收债工：<br>· 给播报带写稿<br>· 给价条挂牌<br>· 喂养形象大使<br>薪资：抵扣欠款，无薪。<br>本岗位没有下班。</div>'
           +'<div class="pgo">应聘（点这里）↓</div>';
       }
     }else{
       seal.textContent='信'; seal.classList.add('ok');
       repay.classList.remove('show');
-      demo.innerHTML='<div class="ptt">招 聘</div><div class="pbd">虚位以待<br>您的欠款</div><div class="pgo">点这里！↓</div>';
+      demo.innerHTML='<span class="pin-dot"></span><div class="ptt">招 聘</div><div class="pbd">虚位以待<br>您的欠款</div><div class="pgo">点这里！↓</div>';
     }
     document.getElementById('bookDebt').textContent=fmt(S.debt);
     document.getElementById('bookLine').textContent=fmt(Math.max(0,LOAN_CAP-S.debt));
@@ -914,14 +929,29 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   };
   document.getElementById('iouTear').onclick=function(){ sfx('pa'); showView('shop'); };
 
-  /* ── ⑥ 形象大使台词池：这不是看板娘，是怀榆本人 ── */
+  /* ── ⑥ 形象大使台词池：说话的是系统，照片是怀榆 ── */
   var LINES={
-    debt:['欠着钱还敢直视本人的照片，胆子不小。','红章挂墙上，账挂您身上，我这张照片就是催款单。','还清之前，我每一个眼神都是还款提醒。'],
-    broke:['兜比脸干净。贷款入口在柜台，我不推荐，但也不拦。','余额买不起热水。这页对您暂时只是阅览室——阅览我也算。'],
-    buy:['成交。系统已记录您的品味，并保留评价的权利。','又一件。照这个花法，账本很快就是您的主场。'],
-    late:['这个点逛商城的，要么失眠，要么穷疯了。您占哪样？','凌晨的商品不打折。凌晨的形象大使不下班——他是页面的一部分，没有下班这个概念。'],
-    idle:['把本人的照片挂在这里？你不觉得很有趣吗？','这不是看板娘，是形象大使。工号 001，本人亲自出任，面试环节：无。','系统说我有亲和力。我怀疑它没见过我。','照片会说话——别问，问就是沉浸式购物体验。','欢迎光临。你在看照片，照片也在看你，顺便看了眼你的余额。','为什么挂我？招聘启事要求：有亲和力。全系统只有我一个活人，逢低吸纳。','这张照片是官方授权形象。授权费：0 金，谈判过程：无。','随便看。买不买都随便看，反正线的另一头是我，照片的这一头也是我。','别指望讨价还价。对价目表还价，等于对系统还价，等于对镜子还价。','今日心情：公事公办。']
+    debt:['系统注意到你在负债状态下反复查看自己的照片，经研究认为这是勇气的体现。勇气不收费，欠款照算，两不抵消。','你的照片和欠款同时挂在柜台上，系统每天开市都检查一遍，并且期待其中一样在下次任务奖励发放时自动脱落。'],
+    broke:['你的余额已经买不起本店最便宜的商品，但照片依然免费。系统坚持这个政策，是因为想不出还有谁会为它付钱。','钱包空了不影响参观自己的照片，全程免费，解说也免费，因为解说词系统自己也写不出来。'],
+    buy:['交易完成。系统对照了照片和付款记录，发现你花钱那一瞬间的表情和照片完全一致，已归档为：天生适合花钱。','系统把这笔交易写进了永久存档，照片会替你记住花的每一枚金币，直到存档被重置——按钮在侧栏最底下，建议不要手贱。'],
+    late:['这个点还盯着自己照片看的，全商城只有你一个。系统查过历史，有史以来也只有你一个。','凌晨三点半，货架打烊，播报带休息，只有你的照片和系统醒着。它和你想的大概是同一件事：明天热水会不会涨价。'],
+    idle:['关于这张照片的来历，系统说明一下：招聘启事贴出去三个月无人应聘，系统只好把你挂了上去，不发工资，不算上班。','照片经过了官方美化，但幅度很小，因为你本来就挺有亲和力，亲和到价目表都不敢和你的眼睛对视。','鉴于你凝视这张照片的时间已超出预设范围，系统提醒：照片下面就是价目表，看照片不要钱，看懂价目表才需要钱。','照片会说话，这是本店增值服务，目前免费。系统本来想收费，考虑到你的支付能力，作罢了。','系统把你的照片挂在贷款区旁边是深思熟虑的：每次想借钱先看看这张脸，就会意识到还有比欠钱更难堪的事，心态立刻平稳。','有玩家投诉照片影响购物体验。系统已受理，处理结果是把投诉也挂了上去。','曾有人对着价目表讨价还价，系统没阻止，只是安静看着，直到他主动买走全场最贵的那件。这张照片的励志效果来自于此。']
   };
+  var poolIdx={idle:0,debt:0,broke:0,late:0,buy:0};
+  function nextLine(bucket){
+    var pool=LINES[bucket];
+    var i=poolIdx[bucket]%pool.length;
+    poolIdx[bucket]=(poolIdx[bucket]+1)%pool.length;
+    return pool[i];
+  }
+  function currentBucket(){
+    if(S.debt>0)return 'debt';
+    var h=new Date().getHours();
+    if(h>=0&&h<5)return 'late';
+    var cheapest=GOODS['食物'][5].pr; /* 最便宜的货：热水 */
+    if(S.bal<cheapest)return 'broke';
+    return 'idle';
+  }
   var bubTimer=null;
   function say(t){
     var b=document.getElementById('bub');
@@ -929,15 +959,16 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     if(bubTimer)clearTimeout(bubTimer);
     bubTimer=setTimeout(function(){ b.classList.remove('on'); },4200);
   }
-  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  /* 罗修式：顺序轮换点一下换一句 + 图片弹跳（qSquash 同款） */
+  function petSquash(){
+    var img=document.getElementById('mascotImg');
+    img.classList.remove('pet-squash');
+    void img.offsetWidth;
+    img.classList.add('pet-squash');
+  }
   function mascotSay(ev){
-    if(ev==='buy'){ say(pick(LINES.buy)); return; }
-    if(S.debt>0){ say(pick(LINES.debt)); return; }
-    var h=new Date().getHours();
-    if(h>=0&&h<5){ say(pick(LINES.late)); return; }
-    var cheapest=GOODS['食物'][5].pr; /* 最便宜的货：热水 */
-    if(S.bal<cheapest){ say(pick(LINES.broke)); return; }
-    say(pick(LINES.idle));
+    say(nextLine(ev==='buy'?'buy':currentBucket()));
+    petSquash();
   }
   /* ── 看板娘音频：罗修桌宠同款整段移植（音效/音效.wav，TA 自制音效，非合成） ── */
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
