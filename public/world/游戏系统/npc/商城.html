@@ -92,9 +92,9 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 
 /* ── ④ 线挂价目式陈列：一根横线，价条挂绳垂下 ── */
 .showcap{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--mut);margin-bottom:6px;}
-.hangrows{margin-right:245px;}
+.hangrows{flex:1;min-height:0;}
 .hangline{border-top:2px solid var(--klein);display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-top:0;margin-bottom:14px;}
-.slip{flex:0 0 165px;min-width:0;text-align:left;cursor:pointer;}
+.slip{flex:0 0 180px;min-width:0;text-align:left;cursor:pointer;}
 .slip .stem{width:1.5px;background:var(--klein);margin:0 auto;}
 .slip .scard{background:var(--card);border:1px solid var(--klein);padding:9px 9px 8px;min-height:100px;box-sizing:border-box;transition:.15s;box-shadow:var(--shadowS);}
 .slip:hover .scard{border-color:var(--burg);transform:translateY(3px);box-shadow:0 5px 0 -1px rgba(34,44,110,.25);}
@@ -660,7 +660,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     rows.innerHTML='';
     var arr=GOODS[curCat];
     /* 每排张数按货架实际宽度算（165卡+12间距），贪心排满、末排放余数整排居中 */
-    var per=window.matchMedia('(max-width:760px)').matches?2:Math.max(3,Math.floor((rows.clientWidth+12)/177));
+    var per=window.matchMedia('(max-width:760px)').matches?2:Math.max(3,Math.floor((rows.clientWidth+12)/192));
     for(var r=0;r<arr.length;r+=per){
       var line=document.createElement('div'); line.className='hangline';
       var chunk=arr.slice(r,r+per);
@@ -686,7 +686,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   var lastPer=null;
   function shelfPer(){
     if(window.matchMedia('(max-width:760px)').matches) return 2;
-    return Math.max(3,Math.floor((document.getElementById('hangrows').clientWidth+12)/177));
+    return Math.max(3,Math.floor((document.getElementById('hangrows').clientWidth+12)/192));
   }
   setInterval(function(){
     var per=shelfPer();
