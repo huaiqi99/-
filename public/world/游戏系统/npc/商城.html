@@ -15,7 +15,7 @@
   --bg:#F0EFEB;--card:#FAF9F5;--ink:#23243B;--burg:#550F10;--klein:#222C6E;
   --zhu:#A8443E;--mut:#5D6B80;--hair:rgba(34,44,110,.35);
   --gc:rgba(85,15,16,.08);--gc2:rgba(34,44,110,.07);
-  --shadow:6px 6px 0 rgba(34,44,110,.2);
+  --shadow:6px 6px 0 rgba(34,44,110,.2);--shadowS:4px 4px 0 rgba(34,44,110,.18);
   --serif:Georgia,"Times New Roman","Songti SC",serif;
   --mono:"Courier New",monospace;
 }
@@ -23,7 +23,7 @@ body.night{
   --bg:#20405F;--card:#EAE5D6;--ink:#2A2C3F;--burg:#B94A44;--klein:#5B7FA6;
   --zhu:#B94A44;--mut:#5D6B80;--hair:rgba(42,44,63,.4);
   --gc:rgba(10,20,35,.25);--gc2:rgba(10,20,35,.18);
-  --shadow:6px 6px 0 rgba(10,20,35,.45);
+  --shadow:6px 6px 0 rgba(10,20,35,.45);--shadowS:4px 4px 0 rgba(10,20,35,.22);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--serif);color:var(--ink);min-height:100vh;background:var(--bg);transition:background .4s;}
@@ -45,8 +45,9 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .chip{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--zhu);border:1.5px dashed var(--zhu);padding:4px 9px;flex:none;}
 .title{flex:1;font-size:16px;letter-spacing:2px;font-weight:bold;}
 .title em{font-style:normal;color:var(--burg);}
-.menubtn{flex:none;width:32px;height:32px;border:1.5px solid var(--klein);background:transparent;color:var(--klein);font-size:13px;cursor:pointer;padding:0;line-height:1;}
-.menubtn:hover{border-color:var(--burg);color:var(--burg);}
+.menubtn{flex:none;width:32px;height:32px;border:1.5px solid var(--klein);background:transparent;color:var(--klein);font-size:13px;cursor:pointer;padding:0;line-height:1;box-shadow:var(--shadowS);transition:transform .18s,box-shadow .18s;}
+.menubtn:hover{border-color:var(--burg);color:var(--burg);transform:translate(-1px,-2px);box-shadow:5px 5px 0 rgba(34,44,110,.18);}
+.menubtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(34,44,110,.18);}
 
 /* ── ① 滚动播报带：官方腔夹私货，transform实现不碰布局属性 ── */
 .tips{border-bottom:1.5px dashed var(--hair);overflow:hidden;flex:none;background:var(--card);}
@@ -79,18 +80,19 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .cats{display:flex;gap:8px;border-bottom:2px dashed var(--hair);padding-bottom:12px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;}
 .cats::-webkit-scrollbar{display:none;}
 .catbtn{flex:none;border:1.5px solid var(--klein);background:transparent;color:var(--ink);
-  font-family:var(--serif);font-size:13px;padding:7px 16px;cursor:pointer;}
-.catbtn:hover{border-color:var(--burg);color:var(--burg);}
+  font-family:var(--serif);font-size:13px;padding:7px 16px;cursor:pointer;box-shadow:var(--shadowS);transition:transform .18s,box-shadow .18s;}
+.catbtn:hover{border-color:var(--burg);color:var(--burg);transform:translate(-2px,-3px);box-shadow:5px 5px 0 rgba(34,44,110,.18);}
+.catbtn:active{transform:translate(1px,2px);box-shadow:1px 2px 0 rgba(34,44,110,.18);}
 .catbtn.on{background:var(--burg);border-color:var(--burg);color:var(--card);font-weight:bold;}
 .catbtn .en{font-family:var(--mono);font-size:8px;letter-spacing:1px;margin-left:6px;opacity:.7;}
 
 /* ── ④ 线挂价目式陈列：一根横线，价条挂绳垂下 ── */
 .showcap{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--mut);margin-bottom:10px;}
 .hangline{border-top:2px solid var(--klein);display:flex;flex-wrap:wrap;gap:12px;padding-top:0;margin-bottom:20px;}
-.slip{flex:1 1 210px;min-width:0;text-align:center;cursor:pointer;}
+.slip{flex:0 0 210px;min-width:0;text-align:center;cursor:pointer;}
 .slip .stem{width:1.5px;background:var(--klein);margin:0 auto;}
-.slip .scard{background:var(--card);border:1px solid var(--klein);border-top:none;padding:10px 10px 8px;transition:.15s;}
-.slip:hover .scard{border-color:var(--burg);transform:translateY(3px);}
+.slip .scard{background:var(--card);border:1px solid var(--klein);padding:10px 10px 8px;transition:.15s;}
+.slip:hover .scard{border-color:var(--burg);transform:translateY(3px);box-shadow:0 5px 0 -1px rgba(34,44,110,.18);}
 .slip .snm{font-size:14px;font-weight:bold;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .slip:hover .snm{color:var(--burg);}
 .slip .spr{font-family:var(--mono);font-size:15px;color:var(--burg);margin-top:3px;}
@@ -106,8 +108,9 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .loanstat{font-size:13px;line-height:1.8;}
 .loanstat b{color:var(--burg);}
 .lbtn{border:1.5px solid var(--klein);background:transparent;color:var(--ink);font-family:var(--serif);
-  font-size:12px;padding:6px 14px;cursor:pointer;}
-.lbtn:hover{border-color:var(--burg);color:var(--burg);}
+  font-size:12px;padding:6px 14px;cursor:pointer;box-shadow:var(--shadowS);transition:transform .18s,box-shadow .18s;}
+.lbtn:hover{border-color:var(--burg);color:var(--burg);transform:translate(-2px,-3px);box-shadow:5px 5px 0 rgba(34,44,110,.18);}
+.lbtn:active{transform:translate(1px,2px);box-shadow:1px 2px 0 rgba(34,44,110,.18);}
 .lnote{font-size:11px;color:var(--mut);margin-top:8px;line-height:1.8;}
 .debtseal{position:absolute;right:14px;top:12px;border:2.5px solid var(--burg);color:var(--burg);
   font-size:13px;font-weight:bold;letter-spacing:4px;padding:3px 8px 3px 12px;transform:rotate(8deg);opacity:.85;}
@@ -133,8 +136,9 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .sysquote b{color:var(--zhu);font-style:normal;font-weight:normal;}
 .bbtnrow{display:flex;gap:8px;}
 .bbtn{flex:1;border:1.5px solid var(--klein);background:transparent;color:var(--ink);font-family:var(--serif);
-  font-size:14px;padding:10px 0;cursor:pointer;}
-.bbtn:hover{border-color:var(--burg);color:var(--burg);}
+  font-size:14px;padding:10px 0;cursor:pointer;box-shadow:var(--shadowS);transition:transform .18s,box-shadow .18s;}
+.bbtn:hover{border-color:var(--burg);color:var(--burg);transform:translate(-2px,-3px);box-shadow:5px 5px 0 rgba(34,44,110,.18);}
+.bbtn:active{transform:translate(1px,2px);box-shadow:1px 2px 0 rgba(34,44,110,.18);}
 .bbtn.buy{background:var(--burg);border-color:var(--burg);color:var(--card);font-weight:bold;}
 .bbtn.buy:hover{opacity:.85;}
 .bbtn.buy:disabled{opacity:.45;cursor:not-allowed;}
@@ -152,9 +156,10 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   100%{transform:translate(var(--fx,300px),var(--fy,300px)) rotate(140deg);opacity:0;}
 }
 
-/* ── ⑥ 看板娘：右下角贴纸 + 点击冒气泡（左下角留给BGM dock） ── */
-.mascot{position:fixed;right:14px;bottom:14px;z-index:30;text-align:right;cursor:pointer;}
-.mascot img{width:110px;display:block;filter:drop-shadow(0 2px 0 rgba(34,44,110,.25));}
+/* ── ⑥ 看板娘：框内右下角贴墙位（不拖动，点击+侧栏开关；音效走罗修桌宠同款wav） ── */
+.frame{position:relative;}
+.mascot{position:absolute;right:12px;bottom:12px;z-index:6;text-align:right;cursor:pointer;}
+.mascot img{width:128px;display:block;filter:drop-shadow(0 2px 0 rgba(34,44,110,.25));}
 .mascot .fallback{display:none;width:92px;border:1.5px solid var(--klein);background:var(--card);
   font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--mut);padding:12px 8px;text-align:center;}
 .bub{position:absolute;right:8px;bottom:calc(100% + 10px);max-width:230px;background:var(--card);
@@ -163,6 +168,35 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .bub.on{opacity:1;transform:none;}
 .bub::after{content:'';position:absolute;right:18px;top:100%;width:10px;height:10px;background:var(--card);
   border-right:1.5px solid var(--klein);border-bottom:1.5px solid var(--klein);transform:rotate(45deg) translate(-5px,-5px);}
+
+/* ── 贷款广告位：荒谬醒目，呼吸+流光，纯CSS不碰布局属性 ── */
+.adbanner{width:100%;display:block;border:2px solid var(--burg);background:var(--burg);color:#F5D44C;
+  font-family:var(--serif);font-size:16px;font-weight:bold;letter-spacing:3px;padding:13px 0;cursor:pointer;
+  position:relative;overflow:hidden;animation:adBreath 1.8s ease-in-out infinite;margin-top:10px;}
+.adbanner:hover{filter:brightness(1.08);}
+@keyframes adBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.adbanner .sweep{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,244,180,.35) 50%,transparent 65%);
+  transform:translateX(-120%);animation:adSweep 2.6s linear infinite;}
+@keyframes adSweep{to{transform:translateX(120%)}}
+.adsub{font-size:11px;color:var(--mut);margin-top:7px;text-align:center;letter-spacing:1px;min-height:16px;}
+/* 宣传弹窗 */
+.promobox{max-width:520px;}
+.ptext{font-size:13px;line-height:2.1;color:var(--ink);margin:10px 0 14px;}
+.ptext .phook{color:var(--burg);font-weight:bold;}
+.pbtnrow{display:flex;gap:8px;}
+.pback{color:var(--mut);}
+.pback.shake{animation:pShake .3s ease;}
+@keyframes pShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* 小灰×：会躲两次，第三回才认命 */
+.px{position:absolute;right:8px;top:6px;background:none;border:none;color:var(--mut);opacity:.45;
+  font-size:14px;font-family:var(--mono);cursor:pointer;padding:4px 8px;transition:transform .18s,opacity .18s;z-index:2;}
+.px:hover{opacity:.75;}
+.px.armed{opacity:.85;color:var(--burg);font-size:12px;font-family:var(--serif);}
+.pxcap{position:absolute;right:10px;top:34px;font-size:11px;color:var(--mut);}
+/* 二重确认弹窗（哭哭颜文字） */
+.confirmbox{max-width:300px;text-align:center;}
+.kaomoji{font-size:22px;color:var(--burg);margin:8px 0 10px;letter-spacing:2px;}
 
 /* ── ☰ 菜单侧栏（同资料页） ── */
 .movl{position:fixed;inset:0;background:rgba(20,24,40,.35);z-index:40;display:none;}
@@ -197,12 +231,14 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   .plaque .amt{font-size:16px;}
   .plaque .coin{width:22px;height:22px;font-size:10px;line-height:18px;right:8px;top:8px;}
   .hangline{gap:8px;}
-  .slip{flex:1 1 46%;}
+  .slip{flex:0 0 calc(50% - 4px);}
   .slip .snm{font-size:13px;}
   .slip .smkt{font-size:11px;}
-  .mascot img{width:84px;}
+  .mascot{right:8px;bottom:8px;}
+  .mascot img{width:92px;}
   .mascot .fallback{width:72px;font-size:9px;padding:9px 6px;}
   .bub{max-width:200px;font-size:12px;}
+  .adbanner{font-size:14px;letter-spacing:2px;padding:11px 0;}
 }
 </style>
 </head>
@@ -234,16 +270,25 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
       <div class="showcap" id="showcap"></div>
       <div class="hangline" id="hangline"></div>
 
-      <!-- ⑤ 赛博贷款 -->
+      <!-- ⑤ 赛博贷款：广告位常驻（点击进宣传弹窗），有债时出偿还钮 -->
       <div class="loanbox" id="loanbox">
         <div class="debtseal" id="debtSeal">欠</div>
         <div class="lcap">CREDIT · 赛博贷款 · 无息 · 上限 100 金</div>
         <div class="loanstat" id="loanStat"></div>
+        <button class="adbanner" id="adBtn"><span class="sweep"></span>金币不够了？点这里！↓</button>
+        <div class="adsub" id="adSub">限时免息！</div>
         <div class="loanrow" id="loanRow"></div>
         <div class="lnote" id="loanNote"></div>
       </div>
 
       <div class="archline">QIANLVZHOU · SYSTEM SHOP · YOUR COINS, OUR RULES</div>
+    </div>
+
+    <!-- ⑥ 看板娘：框内右下角 -->
+    <div class="mascot" id="mascot">
+      <div class="bub" id="bub"></div>
+      <img src="./贴纸.png" alt="看板娘" id="mascotImg">
+      <div class="fallback" id="mascotFb">柜台后有人<br>· 不提供议价 ·</div>
     </div>
   </div>
 </div>
@@ -267,11 +312,62 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 </div>
 <div class="parcel" id="parcel"></div>
 
+<!-- 贷款宣传弹窗：小灰×会躲两次，第三回认命 -->
+<div class="ovl" id="promoOvl" style="z-index:55">
+  <div class="buybox promobox">
+    <button class="px" id="pxBtn">×</button>
+    <span class="pxcap" id="pxCap"></span>
+    <div class="bno">AD · SYSTEM CREDIT · 限时免息 · 无抵押 · 无审查</div>
+    <div class="bnm" style="color:var(--burg)">金币不够了？点这里！↓</div>
+    <div class="ptext">
+      你是否还在为金币不够而勒紧裤腰带？<br>
+      是否在业焰城的当铺门口徘徊到深夜，被掌柜用打量穷人的眼神反复打磨？<br>
+      是否想过，为什么一杯热水要 2 金？——别想，想就是你的错。<br>
+      是否羡慕别人买下整排价条，而你的手在价签上悬停了三秒又默默收回？<br>
+      是否曾在任务奖励发放的清晨热泪盈眶，又在商城价目表的黄昏黯然神伤？<br>
+      是否需要一笔来路清白、去处糊涂的资金，撬动你毫无预算的人生？<br>
+      系统贷款：0 利率，0 抵押，0 审查。我们的风控部门是个摆设——摆设都比您有信用分。<br>
+      借 10 金，感受轻松；借 50 金，感受从容；借 100 金，感受今后每一次播报里语气的变化。<br>
+      <span class="phook">——以上都没有关系。借，就完了。</span>
+    </div>
+    <div class="pbtnrow">
+      <button class="bbtn buy" id="pYes1">我要借！</button>
+      <button class="bbtn buy" id="pYes2">我立刻就借了！</button>
+      <button class="bbtn pback" id="pBack">返回</button>
+    </div>
+  </div>
+</div>
+
+<!-- 二重确认：哭哭颜文字，点了才真退出 -->
+<div class="ovl" id="confirmOvl" style="z-index:56">
+  <div class="buybox confirmbox">
+    <div class="kaomoji">(๑´•̥̥̥ ᴗ •̥̥̥` ๑)</div>
+    <div class="bdesc" style="border:none;padding:0;text-align:center">确定要退出吗？广告还可以再看一会儿的……看板娘排这一页词也不容易。</div>
+    <div class="bbtnrow" style="margin-top:12px">
+      <button class="bbtn" id="cStay">再看一会儿</button>
+      <button class="bbtn buy" id="cExit">确定退出</button>
+    </div>
+  </div>
+</div>
+
+<!-- 借款面板：能正常返回 -->
+<div class="ovl" id="borrowOvl" style="z-index:54">
+  <div class="buybox" style="max-width:380px">
+    <div class="bno">CREDIT · 借款面板 · 无息 · 上限 100 金</div>
+    <div class="bnm" style="font-size:16px">借多少，您说了算（额度说了算）</div>
+    <div class="loanstat" id="bStat" style="margin:8px 0"></div>
+    <div class="loanrow" id="bRow"></div>
+    <div class="lnote">任务奖励发放时自动全额抵扣。无抵押，无审查，无退路。</div>
+    <div class="bbtnrow" style="margin-top:12px"><button class="bbtn" id="bLoanBack">返 回</button></div>
+  </div>
+</div>
+
 <!-- ☰ 菜单 -->
 <div class="movl" id="movl"></div>
 <aside class="mside" id="mside">
  <div class="mbox">
   <button class="sitem" id="miNight"><span>日间 / 夜间</span><span class="arr">切换</span></button>
+  <button class="sitem" id="miMascot"><span>看板娘</span><span class="arr" id="mascotArr">隐藏</span></button>
   <button class="sitem miBack" id="miBack"><span>◂ 返回系统页面</span><span class="arr">EXIT</span></button>
   <div class="mh" style="margin-top:16px">◇ 商城档案</div>
   <div class="sortnote" id="menuStats">成交笔数加载中…</div>
@@ -280,13 +376,6 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   <div class="sortnote">重置余额为初始拨款 50 金、清空欠款与成交记录。重置前会再问一遍。</div>
  </div>
 </aside>
-
-<!-- ⑥ 看板娘 -->
-<div class="mascot" id="mascot">
-  <div class="bub" id="bub"></div>
-  <img src="./贴纸.png" alt="看板娘" id="mascotImg">
-  <div class="fallback" id="mascotFb">柜台后有人<br>· 不提供议价 ·</div>
-</div>
 
 <script src="./核心.js" data-bgm="音乐1.mp3"></script>
 <script src="./sfx.js"></script>
@@ -498,9 +587,9 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     p.classList.remove('fly'); void p.offsetWidth; p.classList.add('fly');
   }
 
-  /* ── ⑤ 贷款 ── */
+  /* ── ⑤ 贷款：广告位常驻 → 宣传弹窗（×躲两次）→ 借款面板（可返回） ── */
   function renderLoan(){
-    var stat=document.getElementById('loanStat'),row=document.getElementById('loanRow'),note=document.getElementById('loanNote'),seal=document.getElementById('debtSeal');
+    var stat=document.getElementById('loanStat'),row=document.getElementById('loanRow'),seal=document.getElementById('debtSeal');
     if(S.debt>0){
       seal.textContent='欠'; seal.classList.remove('ok');
       stat.innerHTML='当前欠款：<b>'+fmt(S.debt)+'</b>。下次任务奖励发放时，将全额自动抵扣，实发为剩余。';
@@ -518,26 +607,101 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
       seal.textContent='信用良好'; seal.classList.add('ok');
       stat.innerHTML='当前欠款：<b>无</b>。本系统对您的偿付能力持观望态度。';
       row.innerHTML='';
-      [1000,2000,5000,10000].forEach(function(v){
-        var amt=Math.min(v,LOAN_CAP-S.debt);
-        if(amt<=0)return;
-        var b=document.createElement('button'); b.className='lbtn'; b.textContent='借入 '+fmt(amt);
-        b.onclick=function(){
-          S.debt+=amt; S.bal+=amt;
-          S.log.push({ts:Date.now(),t:'借入 '+fmt(amt)+'，欠款累计 '+fmt(S.debt)+'。无息。利息以沉默结算。'});
-          save(); sfx('ding');
-          renderCoins(true); renderLoan();
-          say('放款完成。钱来得快，去得也快——尤其在这页。');
-        };
-        row.appendChild(b);
-      });
-      if(LOAN_CAP-S.debt<=0) note.textContent='额度已用尽。系统对您的新一轮信任正在筹备中，未定日期。';
     }
   }
   function mkLoanBtn(row,txt,fn){
     var b=document.createElement('button'); b.className='lbtn'; b.textContent=txt;
     b.onclick=function(){ fn(); }; row.appendChild(b);
   }
+  /* 广告小字轮播 */
+  var ADSUBS=['限时免息！','已有 0 名玩家成功 resist','你的信用分：未知，也无所谓','今天不借，明天价格更荒谬','本广告位招租，租金面议','倒计时：没有倒计时'];
+  var adIdx=0;
+  setInterval(function(){
+    adIdx=(adIdx+1)%ADSUBS.length;
+    var el=document.getElementById('adSub'); if(el) el.textContent=ADSUBS[adIdx];
+  },3200);
+  /* 宣传弹窗 */
+  function openPromo(){
+    resetPx();
+    document.getElementById('promoOvl').classList.add('on');
+    sfx('pa');
+  }
+  function closePromo(){ document.getElementById('promoOvl').classList.remove('on'); }
+  document.getElementById('adBtn').onclick=function(){ openPromo(); };
+  document.getElementById('pYes1').onclick=function(){ sfx('pa'); closePromo(); openBorrow(); };
+  document.getElementById('pYes2').onclick=function(){ sfx('pa'); closePromo(); openBorrow(); };
+  document.getElementById('pBack').onclick=function(){
+    var b=this; sfx('da');
+    b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    b.textContent='返回（开发中，预计永不上线）';
+  };
+  /* 小灰×：躲两次，第三回认命；点击进二重确认 */
+  var pxDodges=0;
+  var PX_MOVES=[{x:'-46px',y:'14px'},{x:'-28px',y:'26px'}];
+  function resetPx(){
+    pxDodges=0;
+    var px=document.getElementById('pxBtn');
+    px.style.transform=''; px.classList.remove('armed'); px.textContent='×';
+    document.getElementById('pxCap').textContent='';
+  }
+  function pxTouch(){
+    var px=document.getElementById('pxBtn');
+    if(pxDodges<2){
+      var m=PX_MOVES[pxDodges]; pxDodges++;
+      px.style.transform='translate('+m.x+','+m.y+')';
+      setTimeout(function(){ px.style.transform=''; },480);
+    }else if(!px.classList.contains('armed')){
+      px.classList.add('armed'); px.textContent='真的要点这个吗';
+      document.getElementById('pxCap').textContent='';
+    }
+  }
+  document.getElementById('pxBtn').addEventListener('mouseenter',pxTouch);
+  document.getElementById('pxBtn').onclick=function(){
+    var px=document.getElementById('pxBtn');
+    if(px.classList.contains('armed')){ sfx('da'); document.getElementById('confirmOvl').classList.add('on'); }
+    else pxTouch();
+  };
+  document.getElementById('cExit').onclick=function(){
+    sfx('pa');
+    document.getElementById('confirmOvl').classList.remove('on');
+    closePromo();
+  };
+  document.getElementById('cStay').onclick=function(){ sfx('pa'); document.getElementById('confirmOvl').classList.remove('on'); };
+  /* 借款面板（可正常返回） */
+  function openBorrow(){
+    fillBorrow();
+    document.getElementById('borrowOvl').classList.add('on');
+    sfx('pa');
+  }
+  function fillBorrow(){
+    document.getElementById('bStat').innerHTML='当前欠款：<b>'+fmt(S.debt)+'</b> · 可借额度：<b>'+fmt(Math.max(0,LOAN_CAP-S.debt))+'</b>';
+    var row=document.getElementById('bRow'); row.innerHTML='';
+    [1000,2000,5000,10000].forEach(function(v){
+      var amt=Math.min(v,LOAN_CAP-S.debt);
+      if(amt<=0)return;
+      var b=document.createElement('button'); b.className='lbtn'; b.textContent='借入 '+fmt(amt);
+      b.onclick=function(){
+        S.debt+=amt; S.bal+=amt;
+        S.log.push({ts:Date.now(),t:'借入 '+fmt(amt)+'，欠款累计 '+fmt(S.debt)+'。无息。利息以沉默结算。'});
+        save(); sfx('ding');
+        renderCoins(true); renderLoan(); fillBorrow();
+        say('放款完成。钱来得快，去得也快——尤其在这页。');
+      };
+      row.appendChild(b);
+    });
+    if(S.debt>0){
+      mkLoanBtn(row,'主动偿还',function(){
+        var pay=Math.min(S.bal,S.debt);
+        if(pay<=0){ mascotSay('broke'); return; }
+        S.bal-=pay; S.debt-=pay;
+        S.log.push({ts:Date.now(),t:'偿还 '+fmt(pay)+'。'+(S.debt<=0?'欠款结清。':'剩余欠款 '+fmt(S.debt)+'。')});
+        save(); sfx('ding');
+        renderCoins(true); renderLoan(); fillBorrow();
+        if(S.debt<=0) say('欠款结清。红章已换成灰章，这份体面是您自己挣的。');
+      });
+    }
+  }
+  document.getElementById('bLoanBack').onclick=function(){ sfx('pa'); document.getElementById('borrowOvl').classList.remove('on'); };
 
   /* ── ⑥ 看板娘：静态台词池，按状态分桶 ── */
   var LINES={
@@ -564,7 +728,85 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     if(S.bal<cheapest){ say(pick(LINES.broke)); return; }
     say(pick(LINES.idle));
   }
-  document.getElementById('mascot').onclick=function(){ sfx('zheng'); mascotSay('tap'); };
+  /* ── 看板娘音频：罗修桌宠同款整段移植（音效/音效.wav，TA 自制音效，非合成） ── */
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var petCtx = null, petBuf = null, petFallback = null;
+  try { petCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { petInitFallback(); }
+  if (petCtx) {
+    var pxhr = new XMLHttpRequest();
+    pxhr.open('GET', '音效/音效.wav', true);
+    pxhr.responseType = 'arraybuffer';
+    pxhr.onload = function () {
+      if (pxhr.status === 200 || pxhr.status === 0) {
+        petCtx.decodeAudioData(pxhr.response,
+          function (buf) { petBuf = buf; },
+          function ()    { petInitFallback(); });
+      } else { petInitFallback(); }
+    };
+    pxhr.onerror = function () { petInitFallback(); };
+    pxhr.send();
+  }
+  function petSilentWav() {
+    var sr = 8000, n = sr, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    function str(off, s) { for (var i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); }
+    str(0,'RIFF'); v.setUint32(4,36+n*2,true); str(8,'WAVE'); str(12,'fmt ');
+    v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+    v.setUint32(24,sr,true); v.setUint16(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
+    str(36,'data'); v.setUint32(40,n*2,true);
+    for (var i = 0; i < n; i++) v.setInt16(44+i*2, Math.round(Math.sin(2*Math.PI*55*i/sr)*0.002*32767), true);
+    return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+  }
+  var petUnlock = null;
+  if (isIOS) {
+    try { petUnlock = new Audio(petSilentWav()); petUnlock.loop = true; petUnlock.preload = 'auto'; } catch (e) { petUnlock = null; }
+  }
+  function petEnsureUnlock(){
+    if (!isIOS || !petUnlock) return;
+    if (petUnlock.paused) { try { var p = petUnlock.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
+    if (petCtx && petCtx.state === 'suspended') petCtx.resume();
+  }
+  if (isIOS) {
+    var petEarly = function(){ petEnsureUnlock(); };
+    document.addEventListener('touchstart', petEarly, { once:true, passive:true });
+    document.addEventListener('click', petEarly, { once:true });
+  }
+  function petInitFallback() {
+    if (petFallback) return;
+    petFallback = new Audio(); petFallback.preload = 'auto';
+    var x = new XMLHttpRequest();
+    x.open('GET', '音效/音效.wav', true); x.responseType = 'blob';
+    x.onload = function () { if (x.status === 200 || x.status === 0) petFallback.src = URL.createObjectURL(x.response); };
+    x.send();
+  }
+  function petPlay() {
+    petEnsureUnlock();
+    if (petBuf && petCtx) {
+      if (petCtx.state === 'suspended') petCtx.resume();
+      try {
+        var src = petCtx.createBufferSource();
+        src.buffer = petBuf; src.connect(petCtx.destination); src.start(0);
+        return;
+      } catch (e) {}
+    }
+    if (!petFallback) petInitFallback();
+    if (petFallback) { try { petFallback.currentTime = 0; } catch (e) {} var p = petFallback.play(); if (p && p.catch) p.catch(function(){}); }
+  }
+  document.getElementById('mascot').onclick=function(){ petPlay(); mascotSay('tap'); };
+  /* 看板娘开关（侧栏，状态记忆） */
+  var K_PET='qlz_mall_mascot';
+  function syncPet(){
+    var on=true;
+    try{ on=localStorage.getItem(K_PET)!=='0'; }catch(e){}
+    document.getElementById('mascot').style.display=on?'':'none';
+    document.getElementById('mascotArr').textContent=on?'隐藏':'显示';
+    return on;
+  }
+  document.getElementById('miMascot').onclick=function(){
+    var on=syncPet();
+    try{ localStorage.setItem(K_PET,on?'0':'1'); }catch(e){}
+    syncPet(); petPlay(); sfx('pa');
+  };
   /* 贴纸缺失时的兜底牌子（含"图已加载失败后才挂监听"的场景） */
   var mImg=document.getElementById('mascotImg');
   function mascotFbOn(){ mImg.style.display='none'; document.getElementById('mascotFb').style.display='block'; }
@@ -585,7 +827,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     applyTheme();
   };
   document.getElementById('miBack').onclick=function(){
-    sfx('pa'); location.href='./系统.html';
+    sfx('pa'); location.href='./系统备份.html';
   };
   document.getElementById('miReset').onclick=function(){
     sfx('pa');
@@ -616,7 +858,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   };
 
   /* ── 启动 ── */
-  load(); applyTheme(); buildTips(); renderCoins(); buildCats(); renderHang(); renderLoan(); renderMenuStats();
+  load(); applyTheme(); buildTips(); renderCoins(); buildCats(); renderHang(); renderLoan(); renderMenuStats(); syncPet();
 })();
 </script>
 </body>
