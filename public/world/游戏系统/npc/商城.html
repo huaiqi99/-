@@ -93,13 +93,15 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 /* ── ④ 线挂价目式陈列：一根横线，价条挂绳垂下 ── */
 .showcap{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--mut);margin-bottom:6px;}
 .hangrows{margin-right:245px;}
-.hangline{border-top:2px solid var(--klein);display:flex;flex-wrap:wrap;gap:12px;padding-top:0;margin-bottom:14px;}
-.slip{flex:0 0 210px;min-width:0;text-align:center;cursor:pointer;}
+.hangline{border-top:2px solid var(--klein);display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-top:0;margin-bottom:14px;}
+.slip{flex:0 0 165px;min-width:0;text-align:left;cursor:pointer;}
 .slip .stem{width:1.5px;background:var(--klein);margin:0 auto;}
-.slip .scard{background:var(--card);border:1px solid var(--klein);padding:8px 9px 8px;transition:.15s;box-shadow:var(--shadowS);}
+.slip .scard{background:var(--card);border:1px solid var(--klein);padding:9px 9px 8px;min-height:100px;box-sizing:border-box;transition:.15s;box-shadow:var(--shadowS);}
 .slip:hover .scard{border-color:var(--burg);transform:translateY(3px);box-shadow:0 5px 0 -1px rgba(34,44,110,.25);}
-.slip .sl-top{display:flex;justify-content:space-between;align-items:baseline;}
-.slip .sl-sub{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;padding-top:6px;border-top:1px dashed var(--hair);font-size:10px;color:var(--mut);}
+.slip .snm{display:block;font-size:12px;font-weight:bold;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.slip:hover .snm{color:var(--burg);}
+.slip .spr{display:block;font-family:var(--mono);font-size:17px;color:var(--burg);margin-top:7px;}
+.slip .sl-sub{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:10px;padding-top:5px;border-top:1px dashed var(--hair);font-size:9px;color:var(--mut);white-space:nowrap;}
 .slip .sl-sub .mk{color:var(--burg);}
 .slip .sd1{height:12px;}
 .slip .sd2{height:26px;}
@@ -656,8 +658,8 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     cap.textContent='SHOWING // '+curCat+' · '+(isSpec?'不参与市价对比':'市价口径：业焰城 · 1金=10银=100铜');
     rows.innerHTML='';
     var arr=GOODS[curCat];
-    /* 每排均分：7 个挂 4+3，末排绝不吊单；挂绳长短仍按全局序号错落 */
-    var per=window.matchMedia('(max-width:760px)').matches?2:4;
+    /* 每排均分：数量不整除时排间差 1 张（5个=3+2），绝不吊单；挂绳长短仍按全局序号错落 */
+    var per=window.matchMedia('(max-width:760px)').matches?2:5;
     var n=arr.length, rowsN=Math.ceil(n/per);
     var base=Math.floor(n/rowsN), extra=n%rowsN;
     var idx=0;
@@ -668,15 +670,14 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
         var it=arr[idx++];
         var w=document.createElement('div'); w.className='slip';
         var sub;
-        if(isSpec){
+        if(it.mk==='无法定价'){
           sub='<span>市价 · 无法定价</span><span style="color:var(--mut);">系统定价 · 请勿猜测</span>';
         }else{
-          var mkPct=Math.round((it.pr/it.mk-1)*100);
-          sub='<span>市价 · 业焰城 '+fmt(it.mk)+'</span><span class="mk">系统加价 +'+mkPct+'%</span>';
+          sub='<span>市价 · 业焰城 '+it.mk+'</span><span class="mk">系统加价 · 具体保密</span>';
         }
         w.innerHTML='<div class="stem '+(idx%2?'sd2':'sd1')+'"></div>'
-          +'<div class="scard"><div class="sl-top"><span class="snm">'+it.n+'</span>'
-          +'<span class="spr">'+fmt(it.pr)+'</span></div>'
+          +'<div class="scard"><span class="snm">'+it.n+'</span>'
+          +'<span class="spr">'+fmt(it.pr)+'</span>'
           +'<div class="sl-sub">'+sub+'</div></div>';
         w.onclick=function(x){ return function(){ sfx('zheng'); openBuy(x); }; }(it);
         line.appendChild(w);
@@ -687,7 +688,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   /* 断点跨越时重排价条分排 */
   var lastPer=null;
   setInterval(function(){
-    var per=window.matchMedia('(max-width:760px)').matches?2:4;
+    var per=window.matchMedia('(max-width:760px)').matches?2:5;
     if(per!==lastPer){ lastPer=per; renderHang(); }
   },300);
 
@@ -1101,7 +1102,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   };
 
   /* ── 启动 ── */
-  load(); applyTheme(); buildTips(); renderCoins(); buildCats(); renderHang(); renderLoan(); renderMenuStats(); syncPet(); lastPer=window.matchMedia('(max-width:760px)').matches?2:4;
+  load(); applyTheme(); buildTips(); renderCoins(); buildCats(); renderHang(); renderLoan(); renderMenuStats(); syncPet(); lastPer=window.matchMedia('(max-width:760px)').matches?2:5;
 })();
 </script>
 </body>
