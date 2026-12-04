@@ -49,15 +49,12 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .menubtn:hover{border-color:var(--burg);color:var(--burg);transform:translate(-1px,-2px);box-shadow:5px 5px 0 rgba(34,44,110,.18);}
 .menubtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(34,44,110,.18);}
 
-/* ── ① 滚动播报带：官方腔夹私货，transform实现不碰布局属性 ── */
+/* ── ① 滚动播报带：JS rAF 驱动，不依赖 CSS animation（沙箱 iframe 合成层怪癖免疫） ── */
 .tips{border-bottom:1.5px dashed var(--hair);overflow:hidden;flex:none;background:var(--card);}
-.tips .roll{display:flex;width:max-content;animation:roll 55s linear infinite;}
-.tips:hover .roll{animation-play-state:paused;}
+.tips .roll{display:flex;width:max-content;will-change:transform;}
 .tips .rseg{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--mut);
-  padding:10px 0;white-space:nowrap;}
+  padding:5px 0;white-space:nowrap;}
 .tips .rseg b{color:var(--zhu);font-weight:normal;}
-@keyframes roll{to{transform:translateX(-50%);}}
-@media (prefers-reduced-motion:reduce){.tips .roll{animation:none}}
 
 /* ── 主体：桌面端整页不滚——钱袋/标签/柜台钉死，价条架弹性伸缩 ── */
 .main{flex:1;min-height:0;overflow:hidden;padding:12px 16px 0;}
@@ -161,7 +158,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .rc.on{border-color:var(--burg);color:var(--burg);transform:translateY(-8px);}
 
 /* 借款大厅（整页）：借据 + 硬币 + 套餐票券 + 增值服务吊牌墙 */
-.bhead{display:flex;align-items:center;gap:10px;padding:10px 0 12px;border-bottom:2px dashed var(--hair);margin-bottom:16px;}
+.bhead{display:flex;align-items:center;gap:10px;padding:10px 0 12px;border-bottom:2px dashed var(--hair);margin-bottom:16px;} /* 已删，规则保留无害 */
 .bhead .cscore{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--mut);}
 .bhead .cscore b{color:var(--burg);font-weight:normal;}
 .bgrid{display:flex;gap:22px;align-items:flex-start;}
@@ -311,14 +308,36 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   .slip .sl-top .snm{font-size:13px;}
   .slip .sl-sub{font-size:10px;}
   .hangrows{margin-right:0;}
-  .deskface{overflow-x:auto;padding:10px 10px 8px;scrollbar-width:none;}
-  .deskface::-webkit-scrollbar{display:none;}
-  .deskroom{display:none;}
-  .poster{width:150px;}
-  .mascot{right:8px;bottom:8px;}
-  .mascot img{width:92px;}
-  .mascot .fallback{width:72px;font-size:9px;padding:9px 6px;}
-  .bub{max-width:200px;font-size:12px;}
+  /* 柜台桌面区：手机端竖排，一块招贴占一行，字加大 */
+  .deskface{display:block;padding:10px 12px 8px;}
+  .deskbook{margin-bottom:12px;}
+  .poster{width:100%;box-sizing:border-box;margin-bottom:12px;}
+  .poster:nth-of-type(1){transform:rotate(-1.2deg);}
+  .poster:nth-of-type(2){transform:rotate(1deg);border-color:var(--burg);}
+  .poster:nth-of-type(3){transform:rotate(-.6deg);}
+  .poster .ptt{font-size:14px;letter-spacing:3px;}
+  .poster .pbd{font-size:12px;line-height:2;}
+  .poster .pgo{font-size:12px;padding:6px 0;margin-top:8px;}
+  .deskbody{font-size:8px;letter-spacing:2px;padding:6px 10px;}
+  /* 形象大使：钉在屏幕右下角（不随页面滚动），占屏宽 2/3（TA 拍板大胆版） */
+  .mascot{position:fixed;right:8px;bottom:10px;z-index:38;}
+  .mascot img{width:66vw;max-width:280px;}
+  .mascot .fallback{width:110px;font-size:11px;padding:12px 8px;}
+  /* 底部给形象大使让位：最后排招贴+蓝条不被挡 */
+  #viewShop .loandock{margin-bottom:260px;}
+  /* 字幕带：手机压扁不显眼 */
+  .tips .rseg{font-size:9px;padding:3px 0;letter-spacing:1.5px;}
+  /* 气泡：加宽限高，不再竖长条 */
+  .bub{max-width:min(84vw,320px);font-size:12px;right:4px;padding:9px 13px;line-height:1.85;}
+  /* 钱袋铭牌：数值提到上排，标签+圆圈沉到下排，不再重叠 */
+  .plaque{display:flex;flex-direction:column;}
+  .plaque .amt{order:-1;margin-bottom:3px;}
+  .plaque .den{padding-right:34px;}
+  .plaque .coin{top:auto;bottom:7px;}
+  /* 借款大厅：上下结构（借据→套餐→增值服务） */
+  .bgrid{display:block;}
+  .bmain{margin-bottom:24px;}
+  .bside{margin-bottom:8px;}
 }
 </style>
 </head>
@@ -371,10 +390,6 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 
       <!-- 视图二 · 借款大厅（整页） -->
       <div class="vstage" id="viewBorrow">
-        <div class="bhead">
-          <span class="chip" style="font-size:9px;padding:3px 7px;">CREDIT·02</span>
-          <span class="cscore">CREDIT SCORE // <b>未知（未知是最高等级）</b></span>
-        </div>
         <div class="bgrid">
           <div class="bmain">
             <div class="bshead">IOU // <em>立据处</em> · 无息 · 上限 100 金</div>
@@ -471,7 +486,6 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
       <button class="bbtn buy" id="pYes2">我立刻就借了！</button>
       <button class="bbtn pback" id="pBack">返回</button>
     </div>
-    <div class="lnote" style="text-align:center;">假返回点了会抖，还会变「返回（开发中，预计永不上线）」</div>
   </div>
 </div>
 
@@ -626,6 +640,25 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     }
     document.getElementById('roll').innerHTML=html;
   }
+  /* 字幕滚动引擎：rAF 每帧驱动 transform，速度=半份内容/55s（与原 CSS 动画等效） */
+  var rollEl=document.getElementById('roll'),rollX=0,rollLast=null,rollPaused=false;
+  if(window.matchMedia('(min-width:761px)').matches){ /* 桌面悬停可暂停；手机不设（触摸粘滞 hover 会冻结） */
+    var tipsEl=document.getElementById('tips');
+    tipsEl.addEventListener('mouseenter',function(){ rollPaused=true; });
+    tipsEl.addEventListener('mouseleave',function(){ rollPaused=false; });
+  }
+  function rollTick(t){
+    if(rollLast!==null&&!rollPaused){
+      var half=rollEl.scrollWidth/2;
+      if(half>0){
+        rollX-=half/55000*(t-rollLast);
+        if(-rollX>=half)rollX+=half;
+        rollEl.style.transform='translateX('+rollX+'px)';
+      }
+    }
+    rollLast=t;
+    requestAnimationFrame(rollTick);
+  }
 
   /* ── ② 余额铭牌 ── */
   function renderCoins(pulse){
@@ -777,6 +810,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
     document.getElementById('viewTitle').textContent=(name==='borrow')?'借款大厅':'系统商城';
     applyMascotVis();
     if(name==='borrow')fillIou();
+    try{window.scrollTo(0,0);}catch(e){} /* 手机整页滚动：切页回顶，字幕带可见 */
   }
   /* 账台（柜台）+ 招贴联动 */
   function renderLoan(){
@@ -1057,6 +1091,49 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
   function mascotFbOn(){ mImg.style.display='none'; document.getElementById('mascotFb').style.display='block'; }
   mImg.addEventListener('error',mascotFbOn);
   if(mImg.complete&&mImg.naturalWidth===0)mascotFbOn();
+  /* 双源加载：本地同目录 → 线上 GitHub（裸文件单开手机也能显现），onload 淡入+微弹跳 */
+  (function tryMascotSrc(i){
+    var SRC=['https://sfile.chatglm.cn/workspace/image/7a/7ae00e395a.png','./贴纸.png','https://huaiqi99.github.io/-/world/游戏系统/npc/贴纸.png'];
+    if(i>=SRC.length){ if(mImg.naturalWidth===0)mascotFbOn(); return; }
+    var probe=new Image();
+    probe.onload=function(){
+      mImg.style.display='';
+      document.getElementById('mascotFb').style.display='none';
+      mImg.src=SRC[i];
+      mImg.style.opacity='0'; mImg.style.transform='scale(.85)';
+      mImg.style.transition='opacity .4s ease, transform .45s cubic-bezier(.34,1.56,.64,1)';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        mImg.style.opacity='1'; mImg.style.transform='scale(1)';
+      }); });
+    };
+    probe.onerror=function(){ tryMascotSrc(i+1); };
+    probe.src=SRC[i];
+  })(0);
+
+  /* ── 诊断条（临时）：字幕带消失取证用，定位后删 ── */
+  (function(){
+    function dt(){
+      var roll=document.getElementById('roll'),tips=document.getElementById('tips');
+      var cs=roll?getComputedStyle(roll):null;
+      var tr=tips?tips.getBoundingClientRect():null;
+      return 'roll子节点='+(roll?roll.children.length:'无')+' | anim='+(cs?cs.animationName+'/'+cs.animationDuration+'/'+cs.animationPlayState:'无')
+        +' | tipsRect='+(tr?('top'+Math.round(tr.top)+' h'+Math.round(tr.height)+' w'+Math.round(tr.width)):'无')
+        +' | reducedMotion='+(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'是':'否')
+        +' | visibility='+(document.visibilityState||'?')+' | scrollY='+Math.round(window.scrollY||0)
+        +' | 视口='+window.innerWidth+'x'+window.innerHeight+' | 时间='+new Date().toTimeString().slice(0,8);
+    }
+    var bar=document.createElement('div');
+    bar.id='diagbar';
+    bar.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#550F10;color:#EAE5D6;font:9px/1.6 monospace;padding:3px 8px;white-space:nowrap;overflow-x:auto;';
+    bar.textContent=dt();
+    var close=document.createElement('span');
+    close.textContent=' ✕';
+    close.style.cssText='cursor:pointer;font-weight:bold;';
+    close.onclick=function(){ bar.remove(); };
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+    setInterval(function(){ var b=document.getElementById('diagbar'); if(b)b.firstChild.nodeValue=dt(); },800);
+  })();
 
   /* ── ☰ 菜单 ── */
   var mside=document.getElementById('mside'),movl=document.getElementById('movl');
@@ -1104,6 +1181,8 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 
   /* ── 启动 ── */
   load(); applyTheme(); buildTips(); renderCoins(); buildCats(); renderHang(); renderLoan(); renderMenuStats(); syncPet(); lastPer=shelfPer();
+  requestAnimationFrame(rollTick); /* 字幕启动 */
+  try{window.scrollTo(0,0);}catch(e){} /* 初始加载回顶：字幕带始终第一眼可见 */
 })();
 </script>
 </body>
