@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>千律州 · 值班室</title>
+<title>千律州 · 值班室开场</title>
 <style>
 /* ═══ 小代值班室 · 开场 v3（单动作揭幕：墨迹边圆从右上角扩出，圆内直接是背景图） ═══
    转场=Trianon 搜索页同构：FLOW 0.95s + 半径±22%fbm墨迹扭曲边+90px羽化+边缘白晕(作者边缘公式原样)
@@ -57,57 +57,45 @@ const stage=$('#stage'),vd=$('#vd'),bgImg=$('#bgImg'),cv=$('#cv');
 bgImg.src='./值班室背景.webp';
 vd.src='./值班室开场.mp4';
 
-/* ══════════ GL：背景图纹理 + 作者边缘公式（墨迹圆揭幕） ══════════
-   片段着色器结构与 Trianon 边缘部分逐式对应：
-   e=uR*(1+.22*(fbm(uv*2.6+t..)-.5)) 噪声扭边；a=1-smoothstep(e-uE,e,dd) 羽化；
-   边缘白晕 mix(c,1.,smoothstep(e-uE*3.,e-uE*.2,dd)*.7) 原样保留；
-   唯一差异：c=背景图纹理（他的是程序大理石），且无 uM/uS（无鼠标搅动需求） */
-let GL=null;
-(()=>{
-  const gl=cv.getContext('webgl',{premultipliedAlpha:true,preserveDrawingBuffer:true,alpha:true,antialias:false});
-  if(!gl){stage.classList.add('nogl');return}
-  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
-    if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o};
-  const VS='attribute vec2 a;varying vec2 vUV;void main(){vUV=a*.5+.5;vUV.y=1.-vUV.y;gl_Position=vec4(a,0.,1.);}';
-  const FS='precision mediump float;\n'+
-  'varying vec2 vUV;uniform vec2 uRes,uO;uniform float uT,uR,uE,uAsp;\n'+
-  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+
-  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}\n'+
-  'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}\n'+
-  'void main(){vec2 fc=gl_FragCoord.xy;float dd=distance(fc,uO);float t=uT*.022;\n'+
-  ' float e=uR*(1.+.22*(fbm(fc/uRes.y*2.6+vec2(t*9.,-t*6.))-.5));\n'+
-  ' float a=1.-smoothstep(e-uE,e,dd);\n'+
-  ' vec2 uv=vUV;float ar=uRes.x/uRes.y;\n'+
-  ' if(ar>uAsp){float sp=uAsp/ar;uv.y=uv.y*sp+(1.-sp)*.38;}else{float sp=ar/uAsp;uv.x=uv.x*sp+(1.-sp)*.62;}\n'+
-  ' vec3 c=texture2D(uTex0,uv).rgb;\n'+
-  ' float dk=smoothstep(e-uE*1.7,e-uE*.6,dd)-smoothstep(e-uE*.6,e-uE*.15,dd);\n'+
-  ' c=mix(c,vec3(.094,.145,.42),dk*.7);\n'+
-  ' c=mix(c,vec3(1.),smoothstep(e-uE*3.6,e-uE*.4,dd)*.85);\n'+
-  ' gl_FragColor=vec4(c*a,a);}';
-  const vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS);
-  if(!vs||!fs){stage.classList.add('nogl');return}
-  const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);gl.useProgram(pr);
-  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-  const U={};for(const k of ['uRes','uO','uT','uR','uE','uAsp','uTex0'])U[k]=gl.getUniformLocation(pr,k);
-  let tex=null;
-  bgImg.addEventListener('load',()=>{
-    tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bgImg);
-    gl.uniform1i(U.uTex0,0);
-  });
-  const texAsp=()=>bgImg.naturalWidth?bgImg.naturalWidth/bgImg.naturalHeight:16/9;
-  GL={ready:()=>!!tex,draw(o){
-    const s=.5,W=innerWidth,H=innerHeight,w=Math.max(2,Math.round(W*s)),h=Math.max(2,Math.round(H*s));
-    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
-    gl.viewport(0,0,w,h);gl.uniform2f(U.uRes,w,h);gl.uniform2f(U.uO,o.ox*s,(H-o.oy)*s);
-    gl.uniform1f(U.uT,o.t);gl.uniform1f(U.uR,o.r*s);gl.uniform1f(U.uE,o.edge);gl.uniform1f(U.uAsp,texAsp());
-    gl.drawArrays(gl.TRIANGLES,0,3)}};
-})();
+/* ══════════ 揭幕渲染：纯 Canvas2D（不依赖 WebGL——线上 WebGL 曾静默失败退化成普通圆，见 12-07 事故） ══════════
+   墨迹扭边=作者公式同源 e=r*(1+.22*(fbm(p/H*2.6+t..)-.5))；白沫带=多道描边；深墨钩=窄描边；外侧 destination-out 羽化 */
+const cv2=cv.getContext('2d');
+let bgOK=false;
+bgImg.addEventListener('load',()=>bgOK=true);
+const hsh=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const noi=(x,y)=>{const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy;
+  const u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
+  return hsh(ix,iy)*(1-u)*(1-v)+hsh(ix+1,iy)*u*(1-v)+hsh(ix,iy+1)*(1-u)*v+hsh(ix+1,iy+1)*u*v};
+const fbm2=(x,y)=>{let v=0,a=.5,px=x,py=y;for(let i=0;i<4;i++){v+=a*noi(px,py);px=px*2.03+1.7;py=py*2.03+9.2;a*=.5}return v};
+function drawReveal(r,n,ox,oy){
+  const W=innerWidth,H=innerHeight;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const g=cv2;g.clearRect(0,0,W,H);
+  if(!bgOK||r<=2)return false;
+  const t=(n+7)*.022,SEG=140;
+  const path=()=>{g.beginPath();for(let i=0;i<=140;i++){const th=i/SEG*Math.PI*2;
+    const px=ox+Math.cos(th)*r,py=oy+Math.sin(th)*r;
+    const rr=Math.max(6,r*(1+.22*(fbm2(px/H*2.6+t*9,py/H*2.6-t*6)-.5)));
+    const X=ox+Math.cos(th)*rr,Y=oy+Math.sin(th)*rr;
+    i===0?g.moveTo(X,Y):g.lineTo(X,Y)}g.closePath()};
+  /* cover 裁切（object-position 62% 38% 对齐） */
+  const tw=bgImg.naturalWidth,th2=bgImg.naturalHeight,ar=W/H,tasp=tw/th2;
+  let sx=0,sy=0,sw=tw,sh=th2;
+  if(ar>tasp){const sp=tasp/ar;sy=th2*(1-sp)*.38;sh=th2*sp}
+  else{const sp=ar/tasp;sx=tw*(1-sp)*.62;sw=tw*sp}
+  g.save();path();g.clip();
+  g.drawImage(bgImg,sx,sy,sw,sh,0,0,W,H);
+  /* 白沫带：四道渐宽描边（clip 后只显内侧半段） */
+  for(const[wd,al]of[[260,.16],[180,.22],[110,.3],[60,.4]]){g.lineWidth=wd;g.strokeStyle='rgba(255,255,255,'+al+')';g.stroke()}
+  /* 深墨钩 */
+  g.lineWidth=44;g.strokeStyle='rgba(24,37,108,.55)';g.stroke();
+  g.restore();
+  /* 外侧羽化 */
+  g.save();path();g.globalCompositeOperation='destination-out';
+  for(const[wd,al]of[[70,.55],[36,.6]]){g.lineWidth=wd;g.strokeStyle='rgba(0,0,0,'+al+')';g.stroke()}
+  g.restore();
+  return true;
+}
 
 /* ══════════ 三阶贝塞尔路径 ══════════ */
 const bz3=(p0,p1,p2,p3,u)=>{const v=1-u;
@@ -128,17 +116,16 @@ function frame(){
   if(fz)to=parseFloat(fz[1]);
   const rm=RM.matches;
   const R=farR(),[ox,oy]=ORIGIN,W=innerWidth,H=innerHeight;
-  /* 揭幕（FLOW 0.95s 原式）：GL 边缘 alpha 就是揭幕本身，无 CSS clip */
+  /* 揭幕（FLOW 0.7s 原式缓动）：Canvas2D 墨迹边就是揭幕本身，无 CSS clip */
   let vr=rm?1:FLOW(cl(to/.7));
-  if(GL&&GL.ready()){
-    cv.style.visibility='visible';
-    if(n-st.lastDraw>=1/30-1e-3||to<1||!st.lastDraw){st.lastDraw=n;GL.draw({ox,oy,t:n+7,r:vr*R,edge:150})}
-    if(to>=.75)bgImg.style.visibility='visible';           // 圆盖满后换原生 <img>（更锐）
-    if(to>=.82)cv.style.visibility='hidden';
-  }else{
-    /* nogl 退化：普通圆形 clip 揭幕 */
+  if(!drawReveal(vr*R,n,ox,oy)){
+    /* 图未就绪兜底：普通圆形 clip */
     bgImg.style.visibility='visible';
     bgImg.style.clipPath=to>=1?'none':`circle(${(vr*R*1.12+24).toFixed(1)}px at ${ox.toFixed(1)}px ${oy.toFixed(1)}px)`;
+  }else{
+    bgImg.style.clipPath='none';
+    if(to>=.75)bgImg.style.visibility='visible';           // 圆盖满后换原生 <img>（更锐）
+    if(to>=.82)cv.style.visibility='hidden';
   }
   /* （组件桩：白鸽已按 TA 指示移除，此处预留可点击组件位） */
   if(st.phase==='reveal'&&to>.95)st.phase='open';
