@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>千律州 · 值班室</title>
+<style>
+/* ═══ 小代值班室 · 开场 v3（单动作揭幕：墨迹边圆从右上角扩出，圆内直接是背景图） ═══
+   转场=Trianon 搜索页同构：FLOW 0.95s + 半径±22%fbm墨迹扭曲边+90px羽化+边缘白晕(作者边缘公式原样)
+   不同：圆内内容=背景图纹理（他的圆内是他页面的大理石），无任何中间夹层，无大理石，无淡出段
+   鸽子编队原参数；任意点击跳过；rm 退化 */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0B0F2A;overflow:hidden}
+body{font-family:Georgia,"Times New Roman","Songti SC",serif}
+#stage{position:fixed;inset:0}
+#vd{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;z-index:1;background:#0B0F2A}
+#reveal{position:absolute;inset:0;z-index:2}
+#bgImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 38%;visibility:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* nogl 退化：普通圆形揭幕（无墨迹边） */
+#stage.nogl #cv{display:none}
+#skip{position:absolute;top:16px;right:20px;z-index:5;font-family:"Courier New",monospace;font-size:11px;letter-spacing:3px;
+  color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.4);padding:6px 14px;background:rgba(11,15,42,.35);
+  cursor:pointer;user-select:none;transition:background .2s,color .2s}
+#skip:hover{background:rgba(255,255,255,.15);color:#fff}
+@media (max-width:760px){#skip{top:10px;right:12px;font-size:10px;padding:5px 10px}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="vd" muted playsinline autoplay preload="auto"></video>
+  <div id="reveal">
+    <img id="bgImg" alt="">
+    <canvas id="cv"></canvas>
+  </div>
+<!-- 组件桩：TA 预留——揭幕完成后可放置可点击组件（后续替换白鸽） -->
+  <div id="skip">跳过 SKIP ›</div>
+</div>
+<script>
+(()=>{
+/* ══════════ 缓动（Trianon 原函数） ══════════ */
+const cl=u=>Math.max(0,Math.min(1,u));
+const bez=(x1,y1,x2,y2)=>u=>{if(u<=0)return 0;if(u>=1)return 1;
+  const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+  const sf=t=>((ay*t+by)*t+cy)*t, df=t=>3*ay*t*t+2*by*t+cy;
+  let t=u;for(let i=0;i<8;i++){const x=sf(t)-u;if(Math.abs(x)<1e-6)break;const d=df(t);if(Math.abs(d)<1e-6)break;t-=x/d}
+  return ((ay*cl(t)+by)*cl(t)+cy)*cl(t)};
+const OUT=bez(.16,1,.3,1),FLOW=bez(.42,.08,.22,1);
+const SM=u=>{u=cl(u);return u*u*(3-2*u)};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const now=()=>performance.now()/1000;
+/* 事件日志（?log=1 时 eval window.__DBG 查看） */
+window.__DBG=[];
+const dlog=m=>window.__DBG.push(m+'@'+now().toFixed(2));
+const stage=$('#stage'),vd=$('#vd'),bgImg=$('#bgImg'),cv=$('#cv');
+bgImg.src='./值班室背景.webp';
+vd.src='./值班室开场.mp4';
+
+/* ══════════ GL：背景图纹理 + 作者边缘公式（墨迹圆揭幕） ══════════
+   片段着色器结构与 Trianon 边缘部分逐式对应：
+   e=uR*(1+.22*(fbm(uv*2.6+t..)-.5)) 噪声扭边；a=1-smoothstep(e-uE,e,dd) 羽化；
+   边缘白晕 mix(c,1.,smoothstep(e-uE*3.,e-uE*.2,dd)*.7) 原样保留；
+   唯一差异：c=背景图纹理（他的是程序大理石），且无 uM/uS（无鼠标搅动需求） */
+let GL=null;
+(()=>{
+  const gl=cv.getContext('webgl',{premultipliedAlpha:true,preserveDrawingBuffer:true,alpha:true,antialias:false});
+  if(!gl){stage.classList.add('nogl');return}
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
+    if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o};
+  const VS='attribute vec2 a;varying vec2 vUV;void main(){vUV=a*.5+.5;vUV.y=1.-vUV.y;gl_Position=vec4(a,0.,1.);}';
+  const FS='precision mediump float;\n'+
+  'varying vec2 vUV;uniform vec2 uRes,uO;uniform float uT,uR,uE,uAsp;\n'+
+  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+
+  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}\n'+
+  'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}\n'+
+  'void main(){vec2 fc=gl_FragCoord.xy;float dd=distance(fc,uO);float t=uT*.022;\n'+
+  ' float e=uR*(1.+.22*(fbm(fc/uRes.y*2.6+vec2(t*9.,-t*6.))-.5));\n'+
+  ' float a=1.-smoothstep(e-uE,e,dd);\n'+
+  ' vec2 uv=vUV;float ar=uRes.x/uRes.y;\n'+
+  ' if(ar>uAsp){float sp=uAsp/ar;uv.y=uv.y*sp+(1.-sp)*.38;}else{float sp=ar/uAsp;uv.x=uv.x*sp+(1.-sp)*.62;}\n'+
+  ' vec3 c=texture2D(uTex0,uv).rgb;\n'+
+  ' float dk=smoothstep(e-uE*1.7,e-uE*.6,dd)-smoothstep(e-uE*.6,e-uE*.15,dd);\n'+
+  ' c=mix(c,vec3(.094,.145,.42),dk*.7);\n'+
+  ' c=mix(c,vec3(1.),smoothstep(e-uE*3.6,e-uE*.4,dd)*.85);\n'+
+  ' gl_FragColor=vec4(c*a,a);}';
+  const vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS);
+  if(!vs||!fs){stage.classList.add('nogl');return}
+  const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);gl.useProgram(pr);
+  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  const U={};for(const k of ['uRes','uO','uT','uR','uE','uAsp','uTex0'])U[k]=gl.getUniformLocation(pr,k);
+  let tex=null;
+  bgImg.addEventListener('load',()=>{
+    tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bgImg);
+    gl.uniform1i(U.uTex0,0);
+  });
+  const texAsp=()=>bgImg.naturalWidth?bgImg.naturalWidth/bgImg.naturalHeight:16/9;
+  GL={ready:()=>!!tex,draw(o){
+    const s=.5,W=innerWidth,H=innerHeight,w=Math.max(2,Math.round(W*s)),h=Math.max(2,Math.round(H*s));
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+    gl.viewport(0,0,w,h);gl.uniform2f(U.uRes,w,h);gl.uniform2f(U.uO,o.ox*s,(H-o.oy)*s);
+    gl.uniform1f(U.uT,o.t);gl.uniform1f(U.uR,o.r*s);gl.uniform1f(U.uE,o.edge);gl.uniform1f(U.uAsp,texAsp());
+    gl.drawArrays(gl.TRIANGLES,0,3)}};
+})();
+
+/* ══════════ 三阶贝塞尔路径 ══════════ */
+const bz3=(p0,p1,p2,p3,u)=>{const v=1-u;
+  const x=v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0];
+  const y=v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1];return [x,y]};
+
+/* ══════════ 状态 ══════════ */
+const st={phase:'video',tOpen:0,lastFrame:0,mx:0,raF:0};
+let ORIGIN=[innerWidth*.86,innerHeight*.14];   // 右上角（原文件=放大镜在右上，同位）
+const farR=()=>Math.hypot(Math.max(ORIGIN[0],innerWidth-ORIGIN[0]),Math.max(ORIGIN[1],innerHeight-ORIGIN[1]))+160;
+addEventListener('resize',()=>{ORIGIN=[innerWidth*.86,innerHeight*.14]});
+
+function frame(){
+  if(st.phase==='done')return;
+  const n=now();st.lastFrame=st.lastFrame||n;
+  let to=n-st.tOpen;
+  const fz=location.search.match(/freeze=([\d.]+)/);
+  if(fz)to=parseFloat(fz[1]);
+  const rm=RM.matches;
+  const R=farR(),[ox,oy]=ORIGIN,W=innerWidth,H=innerHeight;
+  /* 揭幕（FLOW 0.95s 原式）：GL 边缘 alpha 就是揭幕本身，无 CSS clip */
+  let vr=rm?1:FLOW(cl(to/.7));
+  if(GL&&GL.ready()){
+    cv.style.visibility='visible';
+    if(n-st.lastDraw>=1/30-1e-3||to<1||!st.lastDraw){st.lastDraw=n;GL.draw({ox,oy,t:n+7,r:vr*R,edge:150})}
+    if(to>=.75)bgImg.style.visibility='visible';           // 圆盖满后换原生 <img>（更锐）
+    if(to>=.82)cv.style.visibility='hidden';
+  }else{
+    /* nogl 退化：普通圆形 clip 揭幕 */
+    bgImg.style.visibility='visible';
+    bgImg.style.clipPath=to>=1?'none':`circle(${(vr*R*1.12+24).toFixed(1)}px at ${ox.toFixed(1)}px ${oy.toFixed(1)}px)`;
+  }
+  /* （组件桩：白鸽已按 TA 指示移除，此处预留可点击组件位） */
+  if(st.phase==='reveal'&&to>.95)st.phase='open';
+  if(st.phase==='open'&&to>1.2&&!fz)finish();
+  if(st.phase!=='done')st.raF=requestAnimationFrame(frame);
+}
+function finish(){
+  st.phase='done';cancelAnimationFrame(st.raF);
+  bgImg.style.visibility='visible';bgImg.style.clipPath='none';
+  cv.style.visibility='hidden';vd.style.display='none';
+  $('#skip').style.display='none';
+}
+function startReveal(){
+  if(st.phase!=='video')return;
+  dlog('reveal-start ended='+vd.ended+' t='+vd.currentTime.toFixed(2)+' dur='+vd.duration);
+  st.phase='reveal';st.tOpen=now();
+  try{vd.pause()}catch(e){}
+  st.raF=requestAnimationFrame(frame);
+}
+vd.addEventListener('ended',()=>{dlog('video-ended');startReveal()},{once:true});
+vd.addEventListener('error',()=>dlog('video-ERROR'),{once:true});
+setTimeout(()=>{dlog('fallback-7.8s phase='+st.phase);if(st.phase==='video')startReveal()},7800);
+addEventListener('pointerdown',()=>{dlog('pointerdown phase='+st.phase);if(st.phase!=='done')finish()},{passive:true});
+if(RM.matches){dlog('RM-active');vd.style.display='none';bgImg.style.visibility='visible';bgImg.style.clipPath='none';cv.style.visibility='hidden';$('#skip').style.display='none';st.phase='done'}
+if(location.search.includes('debug'))startReveal();
+})();
+</script>
+</body>
+</html>
