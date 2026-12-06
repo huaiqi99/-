@@ -24,6 +24,62 @@ body{font-family:Georgia,"Times New Roman","Songti SC",serif}
   cursor:pointer;user-select:none;transition:background .2s,color .2s}
 #skip:hover{background:rgba(255,255,255,.15);color:#fff}
 @media (max-width:760px){#skip{top:10px;right:12px;font-size:10px;padding:5px 10px}}
+
+/* ══════════ 值班室框架（粉蓝主题 · 直角强硬） ══════════ */
+:root{
+  --serif:Georgia,"Times New Roman","Songti SC",serif;
+  --mono:"Courier New",monospace;
+  --klein:#5B7FA6;--pink:#E9899E;--pinkD:#C9627C;
+  --ink:#2A2C3F;--card:#EFEAE0;--mut:#5D6B80;--hair:rgba(42,44,63,.35);
+}
+#veil{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;transition:opacity .5s ease;
+  background:linear-gradient(158deg,rgba(245,241,233,.93) 0%,rgba(240,241,236,.9) 45%,rgba(238,236,243,.92) 100%);}
+#veil.on{opacity:1}
+#pageUI{position:absolute;inset:0;z-index:10;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  font-family:var(--serif);color:var(--ink);padding:14px;}
+#pageUI.on{display:block}
+.frame{max-width:1200px;margin:0 auto;background:var(--card);border:2px solid var(--klein);
+  box-shadow:8px 8px 0 rgba(233,137,158,.35);display:flex;flex-direction:column;min-height:calc(100dvh - 28px);}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:2px dashed var(--pink);flex:none;}
+.chip{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--pinkD);border:1.5px dashed var(--pinkD);padding:4px 9px;flex:none;}
+.title{flex:1;font-size:16px;letter-spacing:2px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.title em{font-style:normal;color:var(--pinkD);}
+.menubtn{flex:none;width:32px;height:32px;border:1.5px solid var(--klein);background:transparent;color:var(--klein);font-size:13px;cursor:pointer;padding:0;line-height:1;}
+.menubtn:hover{border-color:var(--pinkD);color:var(--pinkD);}
+.mainui{flex:1;padding:20px 18px 26px;display:flex;flex-direction:column;gap:22px;}
+/* 版块施工位骨架 */
+.sect{border:1.5px solid var(--hair);}
+.sect-h{display:flex;align-items:baseline;gap:10px;padding:9px 14px;border-bottom:1.5px dashed var(--hair);flex:none;}
+.sect-h .sn{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--mut);}
+.sect-h .st{font-size:15px;font-weight:bold;letter-spacing:2px;}
+.sect-h .se{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--pinkD);margin-left:auto;}
+.sect-b{min-height:120px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--mut);padding:18px;}
+/* ☰ 侧栏（任务页同款 · 粉蓝化） */
+.movl{position:absolute;inset:0;background:rgba(20,24,40,.35);z-index:40;display:none;}
+.movl.on{display:block;}
+.mside{position:absolute;top:0;right:0;width:280px;max-width:82vw;background:var(--card);
+  height:100%;z-index:41;transform:translateX(105%);transition:transform .28s ease;padding:16px 16px 20px;overflow-y:auto;
+  border-left:2px solid var(--klein);box-shadow:-6px 0 0 rgba(201,98,124,.18);}
+.mside.open{transform:none;}
+.sitem{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:1.5px dashed var(--hair);
+  background:none;border-left:none;border-right:none;border-top:none;width:100%;font-family:var(--serif);
+  font-size:13px;color:var(--ink);cursor:pointer;}
+.sitem:hover{color:var(--pinkD);}
+.sitem.miBack{border:1.5px solid var(--klein);margin:8px 0 4px;padding:9px 12px;color:var(--klein);}
+.sitem.miBack:hover{background:var(--klein);color:#F0EFEB;}
+.sitem .arr{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--mut);}
+.mside .mh{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--mut);margin:4px 0 8px;}
+@media (max-width:760px){
+  #pageUI{padding:10px}
+  .frame{min-height:calc(100dvh - 20px);box-shadow:5px 5px 0 rgba(233,137,158,.3);}
+  .topbar{gap:8px;padding:10px 12px}
+  .title{font-size:14px}
+  .menubtn{width:28px;height:28px;font-size:11px}
+  .mainui{padding:14px 12px 20px;gap:16px}
+  .sect-h .st{font-size:13px}
+  .sect-b{min-height:90px;font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -35,6 +91,39 @@ body{font-family:Georgia,"Times New Roman","Songti SC",serif}
   </div>
 <!-- 组件桩：TA 预留——揭幕完成后可放置可点击组件（后续替换白鸽） -->
   <div id="skip">跳过 SKIP ›</div>
+<!-- ══════════ 值班室框架 UI（开场结束后显现） ══════════ -->
+  <div id="veil"></div>
+  <div id="pageUI">
+    <div class="frame">
+      <div class="topbar">
+        <span class="chip">STAFF·000</span>
+        <div class="title">◆ QIANLVZHOU // <em>值班室</em></div>
+        <button class="menubtn" id="menuBtn" aria-label="菜单" type="button">☰</button>
+      </div>
+      <div class="mainui">
+        <section class="sect"><div class="sect-h"><span class="sn">01</span><span class="st">门牌挂绳</span><span class="se">PLAQUE</span></div>
+          <div class="sect-b">「值班室 · 夜班中」木牌吊绳 · 施工位</div></section>
+        <section class="sect"><div class="sect-h"><span class="sn">02</span><span class="st">工牌</span><span class="se">STAFF BADGE</span></div>
+          <div class="sect-b">小代工作证 · 施工位</div></section>
+        <section class="sect"><div class="sect-h"><span class="sn">03</span><span class="st">值班日志</span><span class="se">NIGHT LOG</span></div>
+          <div class="sect-b">线绳木夹纸条 · 施工位</div></section>
+        <section class="sect"><div class="sect-h"><span class="sn">04</span><span class="st">留言板</span><span class="se">MESSAGE BOARD</span></div>
+          <div class="sect-b">TA ↔ 小代 便签钉 · 施工位</div></section>
+        <section class="sect"><div class="sect-h"><span class="sn">05</span><span class="st">插图绳</span><span class="se">GALLERY LINE</span></div>
+          <div class="sect-b">吊绳照片晾晒 · 施工位</div></section>
+        <section class="sect"><div class="sect-h"><span class="sn">06</span><span class="st">猫窝彩蛋</span><span class="se">CAT DEN</span></div>
+          <div class="sect-b">角落猫窝 · 施工位</div></section>
+      </div>
+    </div>
+  </div>
+  <div class="movl" id="movl"></div>
+  <aside class="mside" id="mside">
+    <div class="sitem" style="border:none;padding:0 0 2px;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--mut);">◇ 千律州 · 值班室</div>
+    <button class="sitem miBack" onclick="location.href='./系统.html'"><span>◂ 返回系统页面</span><span class="arr">EXIT</span></button>
+    <div class="mh" style="margin-top:16px">◇ 值班说明</div>
+    <div style="font-size:11px;color:var(--mut);line-height:1.9;">档案库里值夜班的猫的工位。版块逐个施工中——门牌、工牌、日志、留言板、插图绳、猫窝，哪一个先装好挂哪一块。</div>
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--mut);margin-top:18px;line-height:2;">STAFF·000 · DUTY ROOM<br>QIANLVZHOU · NIGHT SHIFT</div>
+  </aside>
 </div>
 <script>
 (()=>{
@@ -129,7 +218,7 @@ function frame(){
   }
   /* （组件桩：白鸽已按 TA 指示移除，此处预留可点击组件位） */
   if(st.phase==='reveal'&&to>.95)st.phase='open';
-  if(st.phase==='open'&&to>1.2&&!fz)finish();
+  if(st.phase==='open'&&to>1.2&&(!fz||location.search.includes('showui')))finish();
   if(st.phase!=='done')st.raF=requestAnimationFrame(frame);
 }
 function finish(){
@@ -137,6 +226,7 @@ function finish(){
   bgImg.style.visibility='visible';bgImg.style.clipPath='none';
   cv.style.visibility='hidden';vd.style.display='none';
   $('#skip').style.display='none';
+  $('#veil').classList.add('on');$('#pageUI').classList.add('on');
 }
 function startReveal(){
   if(st.phase!=='video')return;
@@ -149,8 +239,14 @@ vd.addEventListener('ended',()=>{dlog('video-ended');startReveal()},{once:true})
 vd.addEventListener('error',()=>dlog('video-ERROR'),{once:true});
 setTimeout(()=>{dlog('fallback-7.8s phase='+st.phase);if(st.phase==='video')startReveal()},7800);
 addEventListener('pointerdown',()=>{dlog('pointerdown phase='+st.phase);if(st.phase!=='done')finish()},{passive:true});
-if(RM.matches){dlog('RM-active');vd.style.display='none';bgImg.style.visibility='visible';bgImg.style.clipPath='none';cv.style.visibility='hidden';$('#skip').style.display='none';st.phase='done'}
+if(RM.matches){dlog('RM-active');vd.style.display='none';$('#skip').style.display='none';st.phase='done';$('#veil').classList.add('on');$('#pageUI').classList.add('on')}
 if(location.search.includes('debug'))startReveal();
+/* ☰ 菜单（任务页同款逻辑） */
+const menuBtn=$('#menuBtn'),mside=$('#mside'),movl=$('#movl');
+const toggleMenu=on=>{mside.classList.toggle('open',on);movl.classList.toggle('on',on)};
+menuBtn.addEventListener('click',e=>{e.stopPropagation();if(window.SFX)try{SFX.play('pa')}catch(e2){}toggleMenu(!mside.classList.contains('open'))});
+movl.addEventListener('click',()=>toggleMenu(false));
+document.addEventListener('click',e=>{if(mside.classList.contains('open')&&!mside.contains(e.target)&&e.target!==menuBtn)toggleMenu(false)});
 })();
 </script>
 </body>
