@@ -15,30 +15,28 @@ body{font-family:Georgia,"Times New Roman","Songti SC",serif}
 #stage{position:fixed;inset:0}
 #vd{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;z-index:1;background:#0B0F2A}
 #reveal{position:absolute;inset:0;z-index:2}
-#bgImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 38%;visibility:hidden}
-#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-/* nogl 退化：普通圆形揭幕（无墨迹边） */
-#stage.nogl #cv{display:none}
+#wrap{position:absolute;inset:0;z-index:2;display:none}
+#wrap.on{display:block}
+#bgImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 38%}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 #skip{position:absolute;top:16px;right:20px;z-index:5;font-family:"Courier New",monospace;font-size:11px;letter-spacing:3px;
   color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.4);padding:6px 14px;background:rgba(11,15,42,.35);
   cursor:pointer;user-select:none;transition:background .2s,color .2s}
 #skip:hover{background:rgba(255,255,255,.15);color:#fff}
 @media (max-width:760px){#skip{top:10px;right:12px;font-size:10px;padding:5px 10px}}
 
-/* ══════════ 值班室框架（粉蓝主题 · 直角强硬） ══════════ */
+/* ══════════ 值班室框架（粉蓝主题 · 直角强硬 · 与背景一体揭幕） ══════════
+   线/标题/按钮=实色永不调透明度；米白板=半透明 rgba，让背景图从背后透出 */
 :root{
   --serif:Georgia,"Times New Roman","Songti SC",serif;
   --mono:"Courier New",monospace;
   --klein:#5B7FA6;--pink:#E9899E;--pinkD:#C9627C;
-  --ink:#2A2C3F;--card:#EFEAE0;--mut:#5D6B80;--hair:rgba(42,44,63,.35);
+  --ink:#2A2C3F;--mut:#5D6B80;--hair:rgba(42,44,63,.35);
+  --board:rgba(240,235,226,.55);
 }
-#veil{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;transition:opacity .5s ease;
-  background:linear-gradient(158deg,rgba(245,241,233,.93) 0%,rgba(240,241,236,.9) 45%,rgba(238,236,243,.92) 100%);}
-#veil.on{opacity:1}
-#pageUI{position:absolute;inset:0;z-index:10;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+#pageUI{position:absolute;inset:0;z-index:10;overflow-y:auto;-webkit-overflow-scrolling:touch;
   font-family:var(--serif);color:var(--ink);padding:14px;}
-#pageUI.on{display:block}
-.frame{max-width:1200px;margin:0 auto;background:var(--card);border:2px solid var(--klein);
+.frame{max-width:1200px;margin:0 auto;background:var(--board);border:2px solid var(--klein);
   box-shadow:8px 8px 0 rgba(233,137,158,.35);display:flex;flex-direction:column;min-height:calc(100dvh - 28px);}
 .topbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:2px dashed var(--pink);flex:none;}
 .chip{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--pinkD);border:1.5px dashed var(--pinkD);padding:4px 9px;flex:none;}
@@ -46,19 +44,11 @@ body{font-family:Georgia,"Times New Roman","Songti SC",serif}
 .title em{font-style:normal;color:var(--pinkD);}
 .menubtn{flex:none;width:32px;height:32px;border:1.5px solid var(--klein);background:transparent;color:var(--klein);font-size:13px;cursor:pointer;padding:0;line-height:1;}
 .menubtn:hover{border-color:var(--pinkD);color:var(--pinkD);}
-.mainui{flex:1;padding:20px 18px 26px;display:flex;flex-direction:column;gap:22px;}
-/* 版块施工位骨架 */
-.sect{border:1.5px solid var(--hair);}
-.sect-h{display:flex;align-items:baseline;gap:10px;padding:9px 14px;border-bottom:1.5px dashed var(--hair);flex:none;}
-.sect-h .sn{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--mut);}
-.sect-h .st{font-size:15px;font-weight:bold;letter-spacing:2px;}
-.sect-h .se{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--pinkD);margin-left:auto;}
-.sect-b{min-height:120px;display:flex;align-items:center;justify-content:center;
-  font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--mut);padding:18px;}
+.mainui{flex:1;padding:20px 18px 26px;}
 /* ☰ 侧栏（任务页同款 · 粉蓝化） */
 .movl{position:absolute;inset:0;background:rgba(20,24,40,.35);z-index:40;display:none;}
 .movl.on{display:block;}
-.mside{position:absolute;top:0;right:0;width:280px;max-width:82vw;background:var(--card);
+.mside{position:absolute;top:0;right:0;width:280px;max-width:82vw;background:#EFEAE0;
   height:100%;z-index:41;transform:translateX(105%);transition:transform .28s ease;padding:16px 16px 20px;overflow-y:auto;
   border-left:2px solid var(--klein);box-shadow:-6px 0 0 rgba(201,98,124,.18);}
 .mside.open{transform:none;}
@@ -76,50 +66,34 @@ body{font-family:Georgia,"Times New Roman","Songti SC",serif}
   .topbar{gap:8px;padding:10px 12px}
   .title{font-size:14px}
   .menubtn{width:28px;height:28px;font-size:11px}
-  .mainui{padding:14px 12px 20px;gap:16px}
-  .sect-h .st{font-size:13px}
-  .sect-b{min-height:90px;font-size:9px}
+  .mainui{padding:14px 12px 20px}
 }
 </style>
 </head>
 <body>
 <div id="stage">
   <video id="vd" muted playsinline autoplay preload="auto"></video>
-  <div id="reveal">
+<!-- ══════════ 揭幕整体层：背景图+框架 DOM 同容器，墨迹圆裁的是一体 ══════════ -->
+  <div id="wrap">
     <img id="bgImg" alt="">
-    <canvas id="cv"></canvas>
-  </div>
-<!-- 组件桩：TA 预留——揭幕完成后可放置可点击组件（后续替换白鸽） -->
-  <div id="skip">跳过 SKIP ›</div>
-<!-- ══════════ 值班室框架 UI（开场结束后显现） ══════════ -->
-  <div id="veil"></div>
-  <div id="pageUI">
-    <div class="frame">
-      <div class="topbar">
-        <span class="chip">STAFF·000</span>
-        <div class="title">◆ QIANLVZHOU // <em>值班室</em></div>
-        <button class="menubtn" id="menuBtn" aria-label="菜单" type="button">☰</button>
-      </div>
-      <div class="mainui">
-        <section class="sect"><div class="sect-h"><span class="sn">01</span><span class="st">门牌挂绳</span><span class="se">PLAQUE</span></div>
-          <div class="sect-b">「值班室 · 夜班中」木牌吊绳 · 施工位</div></section>
-        <section class="sect"><div class="sect-h"><span class="sn">02</span><span class="st">工牌</span><span class="se">STAFF BADGE</span></div>
-          <div class="sect-b">小代工作证 · 施工位</div></section>
-        <section class="sect"><div class="sect-h"><span class="sn">03</span><span class="st">值班日志</span><span class="se">NIGHT LOG</span></div>
-          <div class="sect-b">线绳木夹纸条 · 施工位</div></section>
-        <section class="sect"><div class="sect-h"><span class="sn">04</span><span class="st">留言板</span><span class="se">MESSAGE BOARD</span></div>
-          <div class="sect-b">TA ↔ 小代 便签钉 · 施工位</div></section>
-        <section class="sect"><div class="sect-h"><span class="sn">05</span><span class="st">插图绳</span><span class="se">GALLERY LINE</span></div>
-          <div class="sect-b">吊绳照片晾晒 · 施工位</div></section>
-        <section class="sect"><div class="sect-h"><span class="sn">06</span><span class="st">猫窝彩蛋</span><span class="se">CAT DEN</span></div>
-          <div class="sect-b">角落猫窝 · 施工位</div></section>
+    <div id="pageUI">
+      <div class="frame">
+        <div class="topbar">
+          <span class="chip">STAFF·000</span>
+          <div class="title">◆ QIANLVZHOU // <em>值班室</em></div>
+          <button class="menubtn" id="menuBtn" aria-label="菜单" type="button">☰</button>
+        </div>
+        <div class="mainui"></div>
       </div>
     </div>
   </div>
+  <canvas id="cv"></canvas>
+<!-- 组件桩：TA 预留——揭幕完成后可放置可点击组件（后续替换白鸽） -->
+  <div id="skip">跳过 SKIP ›</div>
   <div class="movl" id="movl"></div>
   <aside class="mside" id="mside">
     <div class="sitem" style="border:none;padding:0 0 2px;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--mut);">◇ 千律州 · 值班室</div>
-    <button class="sitem miBack" onclick="location.href='./系统.html'"><span>◂ 返回系统页面</span><span class="arr">EXIT</span></button>
+    <button class="sitem miBack" onclick="location.href='./系统备份.html'"><span>◂ 返回系统页面</span><span class="arr">EXIT</span></button>
     <div class="mh" style="margin-top:16px">◇ 值班说明</div>
     <div style="font-size:11px;color:var(--mut);line-height:1.9;">档案库里值夜班的猫的工位。版块逐个施工中——门牌、工牌、日志、留言板、插图绳、猫窝，哪一个先装好挂哪一块。</div>
     <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--mut);margin-top:18px;line-height:2;">STAFF·000 · DUTY ROOM<br>QIANLVZHOU · NIGHT SHIFT</div>
@@ -142,48 +116,39 @@ const now=()=>performance.now()/1000;
 /* 事件日志（?log=1 时 eval window.__DBG 查看） */
 window.__DBG=[];
 const dlog=m=>window.__DBG.push(m+'@'+now().toFixed(2));
-const stage=$('#stage'),vd=$('#vd'),bgImg=$('#bgImg'),cv=$('#cv');
+const stage=$('#stage'),vd=$('#vd'),bgImg=$('#bgImg'),cv=$('#cv'),wrap=$('#wrap');
 bgImg.src='./值班室背景.webp';
 vd.src='./值班室开场.mp4';
 
-/* ══════════ 揭幕渲染：纯 Canvas2D（不依赖 WebGL——线上 WebGL 曾静默失败退化成普通圆，见 12-07 事故） ══════════
-   墨迹扭边=作者公式同源 e=r*(1+.22*(fbm(p/H*2.6+t..)-.5))；白沫带=多道描边；深墨钩=窄描边；外侧 destination-out 羽化 */
+/* ══════════ 揭幕：纯 Canvas2D 边缘装饰 + DOM 整体裁切 ══════════
+   背景图+框架同容器被 clip-path 裁出（一体扩散）；canvas 只画跨边界的白沫带与深墨钩。
+   扭边公式同源 e=r*(1+.22*(fbm(p/H*2.6+t..)-.5))。不依赖 WebGL（12-07 线上静默失败教训） */
 const cv2=cv.getContext('2d');
-let bgOK=false;
-bgImg.addEventListener('load',()=>bgOK=true);
 const hsh=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
 const noi=(x,y)=>{const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy;
   const u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
   return hsh(ix,iy)*(1-u)*(1-v)+hsh(ix+1,iy)*u*(1-v)+hsh(ix,iy+1)*(1-u)*v+hsh(ix+1,iy+1)*u*v};
 const fbm2=(x,y)=>{let v=0,a=.5,px=x,py=y;for(let i=0;i<4;i++){v+=a*noi(px,py);px=px*2.03+1.7;py=py*2.03+9.2;a*=.5}return v};
-function drawReveal(r,n,ox,oy){
+const SEG=140;
+function edgePts(r,ox,oy,t){
+  const H=innerHeight,pts=[];
+  for(let i=0;i<=SEG;i++){const th=i/SEG*Math.PI*2;
+    const px=ox+Math.cos(th)*r,py=oy+Math.sin(th)*r;
+    const rr=Math.max(6,r*(1+.22*(fbm2(px/H*2.6+t*9,py/H*2.6-t*6)-.5)));
+    pts.push([ox+Math.cos(th)*rr,oy+Math.sin(th)*rr])}
+  return pts}
+const pathD=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';
+function trace(g,pts){g.beginPath();pts.forEach((p,i)=>i===0?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1]));g.closePath()}
+function drawEdge(r,n,ox,oy){
   const W=innerWidth,H=innerHeight;
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   const g=cv2;g.clearRect(0,0,W,H);
-  if(!bgOK||r<=2)return false;
-  const t=(n+7)*.022,SEG=140;
-  const path=()=>{g.beginPath();for(let i=0;i<=140;i++){const th=i/SEG*Math.PI*2;
-    const px=ox+Math.cos(th)*r,py=oy+Math.sin(th)*r;
-    const rr=Math.max(6,r*(1+.22*(fbm2(px/H*2.6+t*9,py/H*2.6-t*6)-.5)));
-    const X=ox+Math.cos(th)*rr,Y=oy+Math.sin(th)*rr;
-    i===0?g.moveTo(X,Y):g.lineTo(X,Y)}g.closePath()};
-  /* cover 裁切（object-position 62% 38% 对齐） */
-  const tw=bgImg.naturalWidth,th2=bgImg.naturalHeight,ar=W/H,tasp=tw/th2;
-  let sx=0,sy=0,sw=tw,sh=th2;
-  if(ar>tasp){const sp=tasp/ar;sy=th2*(1-sp)*.38;sh=th2*sp}
-  else{const sp=ar/tasp;sx=tw*(1-sp)*.62;sw=tw*sp}
-  g.save();path();g.clip();
-  g.drawImage(bgImg,sx,sy,sw,sh,0,0,W,H);
-  /* 白沫带：四道渐宽描边（clip 后只显内侧半段） */
-  for(const[wd,al]of[[260,.16],[180,.22],[110,.3],[60,.4]]){g.lineWidth=wd;g.strokeStyle='rgba(255,255,255,'+al+')';g.stroke()}
+  if(r<=2)return;
+  trace(g,edgePts(r,ox,oy,(n+7)*.022));
+  /* 白沫带：四道渐宽描边，跨边界双侧洇开 */
+  for(const[wd,al]of[[240,.3],[160,.34],[100,.38],[56,.42]]){g.lineWidth=wd;g.strokeStyle='rgba(255,255,255,'+al+')';g.stroke()}
   /* 深墨钩 */
-  g.lineWidth=44;g.strokeStyle='rgba(24,37,108,.55)';g.stroke();
-  g.restore();
-  /* 外侧羽化 */
-  g.save();path();g.globalCompositeOperation='destination-out';
-  for(const[wd,al]of[[70,.55],[36,.6]]){g.lineWidth=wd;g.strokeStyle='rgba(0,0,0,'+al+')';g.stroke()}
-  g.restore();
-  return true;
+  g.lineWidth=40;g.strokeStyle='rgba(24,37,108,.6)';g.stroke();
 }
 
 /* ══════════ 三阶贝塞尔路径 ══════════ */
@@ -205,16 +170,18 @@ function frame(){
   if(fz)to=parseFloat(fz[1]);
   const rm=RM.matches;
   const R=farR(),[ox,oy]=ORIGIN,W=innerWidth,H=innerHeight;
-  /* 揭幕（FLOW 0.7s 原式缓动）：Canvas2D 墨迹边就是揭幕本身，无 CSS clip */
-  let vr=rm?1:FLOW(cl(to/.7));
-  if(!drawReveal(vr*R,n,ox,oy)){
-    /* 图未就绪兜底：普通圆形 clip */
-    bgImg.style.visibility='visible';
-    bgImg.style.clipPath=to>=1?'none':`circle(${(vr*R*1.12+24).toFixed(1)}px at ${ox.toFixed(1)}px ${oy.toFixed(1)}px)`;
-  }else{
-    bgImg.style.clipPath='none';
-    if(to>=.75)bgImg.style.visibility='visible';           // 圆盖满后换原生 <img>（更锐）
-    if(to>=.82)cv.style.visibility='hidden';
+  /* 揭幕（FLOW 0.7s）：整体层 wrap（背景+框架）被墨迹圆裁出，canvas 画边缘白沫；越过全屏后自然出画 */
+  const vr=rm?1:FLOW(cl(to/.7));
+  if(st.phase!=='video'){
+    const ext=to>.7?(to-.7)*R*1.2:0;
+    const r=vr*R+ext;
+    if(to<1.25){
+      const d=pathD(edgePts(r,ox,oy,(n+7)*.022));
+      wrap.style.clipPath=`path('${d}')`;
+      wrap.style.webkitClipPath=`path('${d}')`;
+      drawEdge(r,n,ox,oy);
+      cv.style.visibility='visible';
+    }else{cv2.clearRect(0,0,innerWidth,innerHeight)}
   }
   /* （组件桩：白鸽已按 TA 指示移除，此处预留可点击组件位） */
   if(st.phase==='reveal'&&to>.95)st.phase='open';
@@ -223,15 +190,15 @@ function frame(){
 }
 function finish(){
   st.phase='done';cancelAnimationFrame(st.raF);
-  bgImg.style.visibility='visible';bgImg.style.clipPath='none';
+  wrap.style.clipPath='none';wrap.style.webkitClipPath='none';
   cv.style.visibility='hidden';vd.style.display='none';
   $('#skip').style.display='none';
-  $('#veil').classList.add('on');$('#pageUI').classList.add('on');
 }
 function startReveal(){
   if(st.phase!=='video')return;
   dlog('reveal-start ended='+vd.ended+' t='+vd.currentTime.toFixed(2)+' dur='+vd.duration);
   st.phase='reveal';st.tOpen=now();
+  wrap.classList.add('on');
   try{vd.pause()}catch(e){}
   st.raF=requestAnimationFrame(frame);
 }
@@ -239,7 +206,7 @@ vd.addEventListener('ended',()=>{dlog('video-ended');startReveal()},{once:true})
 vd.addEventListener('error',()=>dlog('video-ERROR'),{once:true});
 setTimeout(()=>{dlog('fallback-7.8s phase='+st.phase);if(st.phase==='video')startReveal()},7800);
 addEventListener('pointerdown',()=>{dlog('pointerdown phase='+st.phase);if(st.phase!=='done')finish()},{passive:true});
-if(RM.matches){dlog('RM-active');vd.style.display='none';$('#skip').style.display='none';st.phase='done';$('#veil').classList.add('on');$('#pageUI').classList.add('on')}
+if(RM.matches){dlog('RM-active');vd.style.display='none';$('#skip').style.display='none';st.phase='done';wrap.classList.add('on');wrap.style.clipPath='none';cv.style.visibility='hidden'}
 if(location.search.includes('debug'))startReveal();
 /* ☰ 菜单（任务页同款逻辑） */
 const menuBtn=$('#menuBtn'),mside=$('#mside'),movl=$('#movl');
