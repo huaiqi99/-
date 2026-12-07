@@ -44,7 +44,9 @@ body{font-family:Georgia,"Times New Roman","Songti SC",serif}
 .title em{font-style:normal;color:var(--pinkD);}
 .menubtn{flex:none;width:32px;height:32px;border:1.5px solid var(--klein);background:transparent;color:var(--klein);font-size:13px;cursor:pointer;padding:0;line-height:1;}
 .menubtn:hover{border-color:var(--pinkD);color:var(--pinkD);}
-.mainui{flex:1;padding:20px 18px 26px;}
+.mainui{flex:1;padding:20px 18px 26px;position:relative;}
+/* 花栅栏（左下角装饰 · 方案三场景流 · 不挡人物区） */
+.fence{position:absolute;left:8px;bottom:6px;width:min(38%,400px);pointer-events:none;z-index:0;user-select:none;-webkit-user-select:none;}
 /* ☰ 侧栏（任务页同款 · 粉蓝化） */
 .movl{position:absolute;inset:0;background:rgba(20,24,40,.35);z-index:40;display:none;}
 .movl.on{display:block;}
@@ -94,7 +96,7 @@ body{font-family:Georgia,"Times New Roman","Songti SC",serif}
           <div class="title">◆ QIANLVZHOU // <em>值班室</em></div>
           <button class="menubtn" id="menuBtn" aria-label="菜单" type="button">☰</button>
         </div>
-        <div class="mainui"></div>
+        <div class="mainui"><img class="fence" data-anim="upIn" src="花栅栏.webp" alt=""></div>
       </div>
     </div>
   </div>
