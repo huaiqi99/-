@@ -214,14 +214,26 @@ function finish(){
   wrap.style.clipPath='none';wrap.style.webkitClipPath='none';
   cv.style.visibility='hidden';vd.style.display='none';
   $('#skip').style.display='none';
+  runAnims(true);
 }
 /* 组件入场：揭幕一开始就同步跑（大文件逻辑——动画在开场一瞬间完成，不留尾巴）；
    错峰压进揭幕窗口（0.7s）内，跳过/兜底路径也复用同一个闸门 */
 let animStarted=false;
-function runAnims(){
+function runAnims(fast){
   if(animStarted)return;animStarted=true;
+  /* 扫到哪动到哪：组件延迟=墨迹圆扫到其位置的时刻（0.7s 扩散窗按距右上原点比例分配）；
+     fast=跳过开场/兜底路径，全部立即可见 */
+  const W=innerWidth,H=innerHeight;
   document.querySelectorAll('[data-anim]').forEach((el,i)=>{
-    if(!RM.matches)el.style.setProperty('--d',(i*.08).toFixed(2)+'s');
+    let d=0;
+    if(!RM.matches&&!fast){
+      const r=el.getBoundingClientRect();
+      const cx=Math.min(Math.max(r.left+r.width/2,0),W);
+      const cy=Math.min(Math.max(r.top+r.height/2,0),H);
+      const p=Math.hypot(W-cx,cy)/Math.hypot(W,H);   // 0=原点旁 → 1=最远角
+      d=Math.max(.05,.7*p-.06)+i*.04;
+    }
+    el.style.setProperty('--d',d.toFixed(2)+'s');
     el.classList.add('go');
   });
 }
