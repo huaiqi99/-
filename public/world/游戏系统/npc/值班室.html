@@ -47,6 +47,8 @@ body{font-family:Georgia,"Times New Roman","Songti SC",serif}
 .mainui{flex:1;padding:20px 18px 26px;position:relative;}
 /* 花栅栏（左下角装饰 · 方案三场景流 · 不挡人物区） */
 .fence{position:absolute;left:8px;bottom:6px;width:min(38%,400px);pointer-events:none;z-index:0;user-select:none;-webkit-user-select:none;}
+/* 分割线：花栅栏右边界 → 框架分区线（后续在线上挂东西） */
+.splitline{position:absolute;top:0;bottom:0;left:calc(8px + min(38%,400px));width:2px;background:var(--klein);z-index:1;}
 /* ☰ 侧栏（任务页同款 · 粉蓝化） */
 .movl{position:absolute;inset:0;background:rgba(20,24,40,.35);z-index:40;display:none;}
 .movl.on{display:block;}
@@ -96,7 +98,7 @@ body{font-family:Georgia,"Times New Roman","Songti SC",serif}
           <div class="title">◆ QIANLVZHOU // <em>值班室</em></div>
           <button class="menubtn" id="menuBtn" aria-label="菜单" type="button">☰</button>
         </div>
-        <div class="mainui"><img class="fence" data-anim="upIn" src="花栅栏.webp" alt=""></div>
+        <div class="mainui"><img class="fence" data-anim="upIn" src="花栅栏.webp" alt=""><div class="splitline"></div></div>
       </div>
     </div>
   </div>
@@ -212,9 +214,14 @@ function finish(){
   wrap.style.clipPath='none';wrap.style.webkitClipPath='none';
   cv.style.visibility='hidden';vd.style.display='none';
   $('#skip').style.display='none';
-  /* 组件各自入场（大文件 fl__* 同思路：错峰错落，与揭幕解耦） */
+}
+/* 组件入场：揭幕一开始就同步跑（大文件逻辑——动画在开场一瞬间完成，不留尾巴）；
+   错峰压进揭幕窗口（0.7s）内，跳过/兜底路径也复用同一个闸门 */
+let animStarted=false;
+function runAnims(){
+  if(animStarted)return;animStarted=true;
   document.querySelectorAll('[data-anim]').forEach((el,i)=>{
-    if(!RM.matches)el.style.setProperty('--d',(i*.12+.15).toFixed(2)+'s');
+    if(!RM.matches)el.style.setProperty('--d',(i*.08).toFixed(2)+'s');
     el.classList.add('go');
   });
 }
@@ -223,6 +230,7 @@ function startReveal(){
   dlog('reveal-start ended='+vd.ended+' t='+vd.currentTime.toFixed(2)+' dur='+vd.duration);
   st.phase='reveal';st.tOpen=now();
   wrap.classList.add('on');
+  runAnims();
   try{vd.pause()}catch(e){}
   st.raF=requestAnimationFrame(frame);
 }
